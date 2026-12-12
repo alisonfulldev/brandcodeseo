@@ -10,6 +10,7 @@ interface HeroProps {
   whatsappMsg?: string;
   badge?: string;
   highlight?: string;
+  seloOferta?: string;
 }
 
 const CHECK_ICON = (
@@ -47,6 +48,7 @@ export default function Hero({
   whatsappMsg = "Olá! Vim pelo site e quero um orçamento para desenvolvimento de software.",
   badge,
   highlight,
+  seloOferta = "Diagnóstico gratuito",
 }: HeroProps) {
   return (
     <section
@@ -126,7 +128,7 @@ export default function Hero({
             "Código-fonte entregue",
             "Sem mensalidade de licença",
             `Sistemas ${PRICES.sistemaWeb}`,
-            "Diagnóstico gratuito",
+            seloOferta,
           ].map((item) => (
             <div key={item} className="flex items-center gap-1.5">
               <span style={{ color: "#3B82F6" }}>{CHECK_ICON}</span>

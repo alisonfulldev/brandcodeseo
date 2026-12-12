@@ -8,6 +8,7 @@ import Precos from "@/components/sections/Precos";
 import FAQ from "@/components/sections/FAQ";
 import NichosGrid from "@/components/sections/NichosGrid";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import LeadWizard from "@/components/ui/LeadWizard";
 import Link from "next/link";
 
 export const metadata: Metadata = buildMetadata({
@@ -67,6 +68,11 @@ const homeFaqs = [
     question: "A BrandCode atende qual tipo de empresa?",
     answer:
       "Atendemos empresas de todos os portes que precisam de tecnologia sob medida: restaurantes que querem delivery próprio, clínicas que precisam de sistema de agendamento, indústrias que querem ERP personalizado, fintechs, startups SaaS, e-commerces e qualquer negócio que precise automatizar ou digitalizar processos.",
+  },
+  {
+    question: "Como funciona o protótipo?",
+    answer:
+      "Depois de uma conversa rápida, fazemos uma reunião para entender seu negócio e criamos as telas principais do seu sistema em até 5 dias úteis. Você testa, pede um ajuste e recebe o orçamento completo. O protótipo custa R$ 500 e o valor é abatido se você fechar o projeto.",
   },
 ];
 
@@ -183,6 +189,7 @@ export default function HomePage() {
         ctaHref="/software-sob-medida"
         badge="⚡ Software 100% Sob Medida"
         highlight="software"
+        seloOferta="Protótipo antes de investir"
       />
 
       {/* Prova social */}
@@ -270,7 +277,7 @@ export default function HomePage() {
               {
                 numero: "01",
                 titulo: "Levantamento do problema real",
-                desc: "Antes de escrever uma linha de código, entendemos seu processo, suas dores e o que precisa ser automatizado ou construído. O diagnóstico é gratuito.",
+                desc: "Antes de escrever uma linha de código, entendemos seu processo, suas dores e o que precisa ser automatizado ou construído. Começamos com uma conversa gratuita de 15 minutos e, em seguida, criamos o protótipo do seu sistema.",
               },
               {
                 numero: "02",
@@ -355,6 +362,67 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Protótipo do seu sistema */}
+      <section className="py-20" style={{ background: "#0A0F1E" }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2
+              className="font-bold"
+              style={{ fontSize: "2.5rem", letterSpacing: "-0.02em", color: "#F8FAFC" }}
+            >
+              Veja seu sistema na tela antes de investir
+            </h2>
+            <SectionAccent />
+            <p className="mt-5 max-w-2xl mx-auto" style={{ lineHeight: 1.75, color: "#CBD5E1" }}>
+              Criamos o protótipo do seu software: as telas principais navegáveis, para você clicar, testar e ajustar antes de construir.
+            </p>
+          </div>
+          <AnimatedSection>
+            <div className="dark-card p-7 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center">
+              <div>
+                <div className="text-xs font-bold tracking-widest mb-4" style={{ color: "#3B82F6" }}>
+                  O QUE ESTÁ INCLUSO
+                </div>
+                <ul className="flex flex-col gap-3">
+                  {[
+                    "Reunião para entender seu negócio",
+                    "Protótipo clicável de até 6 telas",
+                    "Fluxograma de como o sistema vai funcionar",
+                    "1 rodada de ajustes",
+                    "Orçamento e prazo do sistema completo",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm" style={{ color: "#CBD5E1", lineHeight: 1.6 }}>
+                      <span className="mt-0.5" style={{ color: "#3B82F6" }}><IconCheck /></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="text-center md:text-left">
+                <div
+                  className="font-extrabold"
+                  style={{ fontSize: "3rem", letterSpacing: "-0.02em", color: "#F8FAFC", lineHeight: 1 }}
+                >
+                  R$ 500
+                </div>
+                <p className="mt-3 text-sm font-semibold" style={{ color: "#93C5FD" }}>
+                  pronto em até 5 dias úteis
+                </p>
+                <p className="mt-1 text-sm" style={{ color: "#CBD5E1" }}>
+                  se você fechar o projeto, o valor é abatido
+                </p>
+                <div className="mt-6">
+                  <LeadWizard ctaLabel="Quero o protótipo do meu sistema" variant="hero" />
+                </div>
+                <p className="mt-4 text-xs" style={{ color: "#94A3B8", lineHeight: 1.6 }}>
+                  O protótipo mostra as telas e a navegação. O sistema funcionando é construído na etapa de desenvolvimento.
+                </p>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       <Precos />
 
       <NichosGrid />
@@ -431,7 +499,7 @@ export default function HomePage() {
               Chega de processo manual. Vamos automatizar.
             </h2>
             <p className="mb-3 text-lg" style={{ lineHeight: 1.75, color: "#CBD5E1" }}>
-              Fale agora pelo WhatsApp e receba um diagnóstico gratuito em minutos.
+              Fale agora pelo WhatsApp: conversa inicial gratuita e protótipo do seu sistema em até 5 dias.
             </p>
             <p className="text-sm mb-10" style={{ color: "#94A3B8" }}>
               Sem compromisso. Sem enrolação. Só resultado.
@@ -444,10 +512,10 @@ export default function HomePage() {
               style={{ background: "#25D366", color: "#fff", borderRadius: "8px", padding: "14px 32px" }}
             >
               <IconWA />
-              Quero um diagnóstico gratuito
+              Quero o protótipo do meu sistema
             </a>
             <div className="mt-6 flex flex-wrap justify-center gap-6 text-xs" style={{ color: "#94A3B8" }}>
-              {["Resposta em até 1h", "Diagnóstico sem compromisso", "Código-fonte seu"].map((t) => (
+              {["Resposta em até 1h", "Valor do protótipo abatido no projeto", "Código-fonte seu"].map((t) => (
                 <span key={t} className="flex items-center gap-1.5">
                   <span style={{ color: "#3B82F6" }}><IconCheck /></span>
                   {t}

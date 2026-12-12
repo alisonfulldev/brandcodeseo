@@ -22,6 +22,10 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${SITE_URL}/segmentos`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   { url: `${SITE_URL}/tipos-de-software`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   { url: `${SITE_URL}/mapa-do-site`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+  // Páginas de vendas de site por nicho (tráfego pago + orgânico)
+  { url: `${SITE_URL}/site-para-psicologos`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+  { url: `${SITE_URL}/site-para-advogados`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+  { url: `${SITE_URL}/site-para-clinicas`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
 ];
 
 // /desenvolvimento-de/[tipo]
