@@ -65,7 +65,7 @@ function renderTitulo(titulo: string, destaque: string) {
 }
 
 const INCLUSO = (local: string) => [
-  `Design profissional feito para o seu ${local}`,
+  `Design profissional feito para ${local}`,
   "Até 6 seções: início, sobre, serviços, como funciona, dúvidas e contato",
   "Botão de WhatsApp com mensagem pronta",
   "Mapa com a localização e horários",

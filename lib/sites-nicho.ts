@@ -8,7 +8,7 @@ export const SITE_NICHO_MENSAL = "29";
 export interface SiteNicho {
   slug: string;
   nome: string; // usado em textos curtos: "psicólogos"
-  local: string; // "consultório", "escritório", "clínica"
+  local: string; // com possessivo: "o seu consultório", "a sua clínica"
   meta: { title: string; description: string; keywords: string[] };
   badge: string;
   titulo: string;
@@ -25,7 +25,7 @@ export interface SiteNicho {
 const faqsComuns = (local: string): { question: string; answer: string }[] => [
   {
     question: "Quanto custa e o que está incluso?",
-    answer: `O site custa R$ ${SITE_NICHO_PRECO}, em pagamento único. Inclui design feito para o seu ${local}, até 6 seções, botão de WhatsApp, mapa, adaptação para celular, SEO básico para o Google e 2 rodadas de ajustes. Se você não tem hospedagem, oferecemos o plano de hospedagem e manutenção por R$ ${SITE_NICHO_MENSAL}/mês.`,
+    answer: `O site custa R$ ${SITE_NICHO_PRECO}, em pagamento único. Inclui design feito para ${local}, até 6 seções, botão de WhatsApp, mapa, adaptação para celular, SEO básico para o Google e 2 rodadas de ajustes. Se você não tem hospedagem, oferecemos o plano de hospedagem e manutenção por R$ ${SITE_NICHO_MENSAL}/mês.`,
   },
   {
     question: "Em quanto tempo o site fica pronto?",
@@ -47,7 +47,7 @@ export const SITES_NICHO: Record<string, SiteNicho> = {
   "site-para-psicologos": {
     slug: "site-para-psicologos",
     nome: "psicólogos",
-    local: "consultório",
+    local: "o seu consultório",
     meta: {
       title: "Site para Psicólogos e Psicólogas por R$ 397",
       description:
@@ -93,7 +93,7 @@ export const SITES_NICHO: Record<string, SiteNicho> = {
       ],
     },
     faqs: [
-      ...faqsComuns("consultório"),
+      ...faqsComuns("o seu consultório"),
       {
         question: "O site segue as regras do Conselho Federal de Psicologia?",
         answer:
@@ -114,7 +114,7 @@ export const SITES_NICHO: Record<string, SiteNicho> = {
   "site-para-advogados": {
     slug: "site-para-advogados",
     nome: "advogados",
-    local: "escritório",
+    local: "o seu escritório",
     meta: {
       title: "Site para Advogados e Escritórios de Advocacia por R$ 397",
       description:
@@ -160,7 +160,7 @@ export const SITES_NICHO: Record<string, SiteNicho> = {
       ],
     },
     faqs: [
-      ...faqsComuns("escritório"),
+      ...faqsComuns("o seu escritório"),
       {
         question: "O site está de acordo com as regras da OAB?",
         answer:
@@ -181,7 +181,7 @@ export const SITES_NICHO: Record<string, SiteNicho> = {
   "site-para-clinicas": {
     slug: "site-para-clinicas",
     nome: "clínicas",
-    local: "clínica",
+    local: "a sua clínica",
     meta: {
       title: "Site para Clínicas e Consultórios por R$ 397",
       description:
@@ -227,7 +227,7 @@ export const SITES_NICHO: Record<string, SiteNicho> = {
       ],
     },
     faqs: [
-      ...faqsComuns("clínica"),
+      ...faqsComuns("a sua clínica"),
       {
         question: "Serve para qualquer tipo de clínica?",
         answer:
