@@ -111,6 +111,7 @@ export default function RootLayout({
                   page_path: window.location.pathname,
                   anonymize_ip: true,
                 });
+                gtag('config', 'AW-18534935387');
               `}
             </Script>
             {/* Conversão: todo clique em link de WhatsApp vira generate_lead (importado no Google Ads) */}
@@ -123,6 +124,29 @@ export default function RootLayout({
                     method: 'whatsapp',
                     page_path: window.location.pathname,
                   });
+                }, true);
+              `}
+            </Script>
+            {/* Google Ads: conversão de clique no WhatsApp, só na home e nas 3 páginas /site-para-* */}
+            <Script id="gads-whatsapp-conversion" strategy="afterInteractive">
+              {`
+                window.bcTrackWhatsApp = function () {
+                  var path = location.pathname.replace(/\\/$/, '') || '/';
+                  var labels = {
+                    '/': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/site-para-psicologos': 'AW-18534935387/k1dmCOeahcsdENvWkoZF',
+                    '/site-para-advogados': 'AW-18534935387/An2-COqahcsdENvWkoZF',
+                    '/site-para-clinicas': 'AW-18534935387/lBtoCO2ahcsdENvWkoZF'
+                  };
+                  var sendTo = labels[path];
+                  if (!sendTo || typeof gtag !== 'function') return;
+                  gtag('event', 'conversion', { send_to: sendTo, value: 1.0, currency: 'BRL' });
+                };
+
+                // Cliques em qualquer link de WhatsApp (botões, flutuante etc.)
+                document.addEventListener('click', function (e) {
+                  var link = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]');
+                  if (link) window.bcTrackWhatsApp();
                 }, true);
               `}
             </Script>

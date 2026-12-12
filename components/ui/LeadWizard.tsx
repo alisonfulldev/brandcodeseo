@@ -137,6 +137,8 @@ export default function LeadWizard({
     ];
     const url = `${WHATSAPP_URL}?text=${encodeURIComponent(partes.join("\n"))}`;
     trackLead("wizard");
+    // Conversão do Google Ads (só dispara na home e nas páginas /site-para-*)
+    (window as unknown as { bcTrackWhatsApp?: () => void }).bcTrackWhatsApp?.();
     window.open(url, "_blank", "noopener,noreferrer");
     close();
   }
