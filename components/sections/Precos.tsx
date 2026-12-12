@@ -1,4 +1,4 @@
-import { WHATSAPP_URL } from "@/lib/constants";
+import { WHATSAPP_URL, PRECO_INICIAL } from "@/lib/constants";
 
 const CHECK_ICON = (
   <svg
@@ -29,8 +29,7 @@ const WA_ICON = (
 
 interface Plano {
   nome: string;
-  preco: string;
-  precoDetalhe: string;
+  prazo: string;
   tag: string | null;
   descricao: string;
   features: string[];
@@ -41,8 +40,7 @@ interface Plano {
 const planos: Plano[] = [
   {
     nome: "Automação e IA",
-    preco: "a partir de R$ 1.500",
-    precoDetalhe: "projeto único",
+    prazo: "5 a 15 dias úteis",
     tag: null,
     descricao:
       "Para empresas que querem automatizar atendimento, processos repetitivos ou integrar sistemas existentes.",
@@ -59,8 +57,7 @@ const planos: Plano[] = [
   },
   {
     nome: "Sistema Web",
-    preco: "a partir de R$ 1.500",
-    precoDetalhe: "projeto único",
+    prazo: "30 a 90 dias",
     tag: "Mais contratado",
     descricao:
       "Para empresas que precisam de um sistema de gestão, ERP, CRM ou plataforma web personalizada.",
@@ -78,8 +75,7 @@ const planos: Plano[] = [
   },
   {
     nome: "App Mobile + Sistema",
-    preco: "a partir de R$ 1.500",
-    precoDetalhe: "projeto único",
+    prazo: "60 a 120 dias",
     tag: null,
     descricao:
       "Para negócios que precisam de app mobile (iOS e Android) integrado a um sistema backend robusto.",
@@ -118,8 +114,15 @@ export default function Precos() {
               margin: "12px auto 0",
             }}
           />
-          <p className="mt-6 text-lg max-w-2xl mx-auto" style={{ color: "#CBD5E1" }}>
-            Orçamento personalizado após entender seu projeto. Os valores abaixo são referência de entrada.
+          <p
+            className="mt-6 font-bold"
+            style={{ fontSize: "1.5rem", letterSpacing: "-0.01em", color: "#F8FAFC" }}
+          >
+            Todos os projetos a partir de{" "}
+            <span style={{ color: "#60A5FA" }}>{PRECO_INICIAL}</span>
+          </p>
+          <p className="mt-2 text-base max-w-2xl mx-auto" style={{ color: "#CBD5E1" }}>
+            Orçamento personalizado após entender seu projeto.
           </p>
         </div>
 
@@ -162,15 +165,15 @@ export default function Precos() {
                 </p>
 
                 <div className="mb-2">
+                  <p className="text-xs uppercase tracking-widest font-bold" style={{ color: "#94A3B8" }}>
+                    Prazo típico de entrega
+                  </p>
                   <div
-                    className="font-extrabold"
+                    className="font-extrabold mt-1"
                     style={{ fontSize: "1.75rem", color: "#F8FAFC", letterSpacing: "-0.02em" }}
                   >
-                    {plano.preco}
+                    {plano.prazo}
                   </div>
-                  <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>
-                    {plano.precoDetalhe} · orçamento personalizado
-                  </p>
                 </div>
               </div>
 
