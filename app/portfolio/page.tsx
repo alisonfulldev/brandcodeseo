@@ -12,15 +12,6 @@ export const metadata: Metadata = buildMetadata({
   slug: "portfolio",
 });
 
-const outrosProjetos = [
-  { segmento: "Clínica Médica", tipo: "Site Institucional", descricao: "Site para clínica com agendamento online e SEO local." },
-  { segmento: "Escritório de Advocacia", tipo: "Site Institucional", descricao: "Presença digital profissional com blog jurídico e captação de leads." },
-  { segmento: "Restaurante", tipo: "Site + Cardápio Digital", descricao: "Site com cardápio digital, integração WhatsApp e SEO local." },
-  { segmento: "Loja de Moda", tipo: "Loja Virtual", descricao: "E-commerce completo com pagamento, estoque e SEO por produto." },
-  { segmento: "Fisioterapeuta", tipo: "Landing Page", descricao: "Landing page de alta conversão para captação de pacientes." },
-  { segmento: "Imobiliária", tipo: "Site + Catálogo de Imóveis", descricao: "Portal imobiliário com filtros de busca e captação de leads." },
-];
-
 export default function PortfolioPage() {
   return (
     <>
@@ -104,22 +95,6 @@ export default function PortfolioPage() {
             >
               Ver portfólio no Instagram @topsitebr
             </a>
-          </div>
-
-          <h2 className="text-2xl font-extrabold text-[#0A1628] mt-20 mb-8">Outros projetos entregues</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {outrosProjetos.map((p) => (
-              <div key={p.segmento} className="bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                <div className="h-40 bg-gradient-to-br from-[#0A1628] to-[#1E40AF] flex items-center justify-center">
-                  <span className="text-4xl">🌐</span>
-                </div>
-                <div className="p-6">
-                  <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded">{p.tipo}</span>
-                  <h3 className="font-bold text-[#0A1628] mt-3 mb-2">{p.segmento}</h3>
-                  <p className="text-gray-500 text-sm">{p.descricao}</p>
-                </div>
-              </div>
-            ))}
           </div>
 
           <div className="mt-16 text-center bg-[#0A1628] rounded-2xl p-10">
