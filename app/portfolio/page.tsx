@@ -4,6 +4,7 @@ import { breadcrumbSchema, projetosSchema } from "@/lib/seo/schema";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
 import { PROJETOS } from "@/lib/projetos";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import ProjetoIcone from "@/components/ui/ProjetoIcone";
 
 export const metadata: Metadata = buildMetadata({
   title: "Portfólio: Sistemas e Apps que Desenvolvemos",
@@ -47,7 +48,9 @@ export default function PortfolioPage() {
             {PROJETOS.map((p) => (
               <article key={p.slug} id={p.slug} className="bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 flex flex-col">
                 <div className={`h-40 bg-gradient-to-br ${p.cor} flex flex-col items-center justify-center gap-2`}>
-                  <span className="text-4xl" aria-hidden="true">{p.icone}</span>
+                  <span className="w-16 h-16 rounded-2xl bg-white/15 ring-1 ring-white/30 shadow-lg flex items-center justify-center text-white">
+                    <ProjetoIcone slug={p.slug} />
+                  </span>
                   <span className="text-2xl font-extrabold text-white tracking-tight">{p.nome}</span>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
