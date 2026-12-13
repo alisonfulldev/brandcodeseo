@@ -127,7 +127,7 @@ export default function RootLayout({
                 }, true);
               `}
             </Script>
-            {/* Google Ads: conversão de clique no WhatsApp, só na home e nas 3 páginas /site-para-* */}
+            {/* Google Ads: conversão de clique no WhatsApp, só na home, nas 3 páginas /site-para-* e em /software-sob-medida, /sobre, /contato e /portfolio */}
             <Script id="gads-whatsapp-conversion" strategy="afterInteractive">
               {`
                 window.bcTrackWhatsApp = function () {
@@ -136,7 +136,11 @@ export default function RootLayout({
                     '/': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
                     '/site-para-psicologos': 'AW-18534935387/k1dmCOeahcsdENvWkoZF',
                     '/site-para-advogados': 'AW-18534935387/An2-COqahcsdENvWkoZF',
-                    '/site-para-clinicas': 'AW-18534935387/lBtoCO2ahcsdENvWkoZF'
+                    '/site-para-clinicas': 'AW-18534935387/lBtoCO2ahcsdENvWkoZF',
+                    '/software-sob-medida': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/sobre': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/contato': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/portfolio': 'AW-18534935387/WjwSCOSahcsdENvWkoZF'
                   };
                   var sendTo = labels[path];
                   if (!sendTo || typeof gtag !== 'function') return;

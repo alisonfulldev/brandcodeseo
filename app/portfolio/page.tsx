@@ -61,6 +61,9 @@ export default function PortfolioPage() {
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <span className="self-start text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded">{p.tipo}</span>
+                  {p.cliente && (
+                    <span className="mt-2 text-xs text-gray-500">Cliente: {p.cliente}</span>
+                  )}
                   <h3 className="font-bold text-[#0A1628] mt-3 mb-2">{p.resumo}</h3>
                   <p className="text-gray-600 text-sm leading-relaxed">{p.descricao}</p>
                   <ul className="mt-4 space-y-1.5">
@@ -84,6 +87,23 @@ export default function PortfolioPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-20 bg-gray-50 border border-gray-100 rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6">
+            <div className="flex-1">
+              <h2 className="text-2xl font-extrabold text-[#0A1628] mb-2">Sites que criamos</h2>
+              <p className="text-gray-600 text-sm leading-relaxed max-w-2xl">
+                A TopSiteBr é a empresa da {SITE_NAME} focada em sites. Veja os sites que já entregamos no nosso Instagram.
+              </p>
+            </div>
+            <a
+              href="https://www.instagram.com/topsitebr/"
+              target="_blank"
+              rel="noopener"
+              className="self-start sm:self-center inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#833AB4] via-[#E1306C] to-[#F77737] hover:opacity-90 transition-opacity"
+            >
+              Ver portfólio no Instagram @topsitebr
+            </a>
           </div>
 
           <h2 className="text-2xl font-extrabold text-[#0A1628] mt-20 mb-8">Outros projetos entregues</h2>
