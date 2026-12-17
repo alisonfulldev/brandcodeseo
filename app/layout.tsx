@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { LeadWizardModal } from "@/components/ui/LeadWizard";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGE } from "@/lib/constants";
 import { siteGraphSchema } from "@/lib/seo/schema";
 
@@ -163,6 +164,9 @@ export default function RootLayout({
 
         {/* Botão fixo WhatsApp — visível em todas as páginas */}
         <WhatsAppButton fixed />
+
+        {/* Fluxo de qualificação: único modal do site, aberto por todos os botões de orçamento/WhatsApp */}
+        <LeadWizardModal />
       </body>
     </html>
   );

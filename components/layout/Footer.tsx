@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { SITE_NAME, WHATSAPP_LINK, PRICES, CIDADE, ESTADO, LINKEDIN_URL } from "@/lib/constants";
+import { SITE_NAME, CIDADE, ESTADO, LINKEDIN_URL } from "@/lib/constants";
+import BotaoQualificacao from "@/components/ui/BotaoQualificacao";
 
 const servicos = [
   { href: "/software-sob-medida", label: "Software Sob Medida" },
@@ -72,31 +73,13 @@ export default function Footer() {
               sob medida para empresas que querem crescer com tecnologia.
             </p>
 
-            <div className="mt-4 space-y-1 text-sm" style={{ color: "#64748B" }}>
-              <p>
-                Sistema Web:{" "}
-                <span style={{ color: "#94A3B8", fontWeight: 500 }}>{PRICES.sistemaWeb}</span>
-              </p>
-              <p>
-                App Mobile:{" "}
-                <span style={{ color: "#94A3B8", fontWeight: 500 }}>{PRICES.appMobile}</span>
-              </p>
-              <p>
-                Automação / IA:{" "}
-                <span style={{ color: "#94A3B8", fontWeight: 500 }}>{PRICES.automacao}</span>
-              </p>
-            </div>
-
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
+            <BotaoQualificacao
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 hover:brightness-110"
               style={{ background: "#25D366", color: "#fff" }}
             >
               {WA_ICON}
               Falar no WhatsApp
-            </a>
+            </BotaoQualificacao>
           </div>
 
           {/* Coluna 2 — Serviços */}
@@ -177,14 +160,9 @@ export default function Footer() {
             <Link href="/mapa-do-site" className="footer-link">Mapa do Site</Link>
             <a href={LINKEDIN_URL} target="_blank" rel="noopener" className="footer-link">LinkedIn</a>
             <Link href="/contato" className="footer-link">Contato</Link>
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link footer-link-wa"
-            >
+            <BotaoQualificacao className="footer-link footer-link-wa">
               WhatsApp
-            </a>
+            </BotaoQualificacao>
           </div>
         </div>
       </div>

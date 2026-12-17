@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, PRICES, PRECO_INICIAL_NUM } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import nichos from "@/data/nichos.json";
 import Hero from "@/components/sections/Hero";
 import FAQ from "@/components/sections/FAQ";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   return buildMetadata({
     title: `Chatbot para ${nicho.nome} | Atendimento Automático com IA`,
-    description: `Chatbot com IA para ${nicho.nome.toLowerCase()} no WhatsApp e site. Atendimento 24h, qualificação de leads e agendamento automático. ${PRICES.automacao}.`,
+    description: `Chatbot com IA para ${nicho.nome.toLowerCase()} no WhatsApp e site. Atendimento 24h, qualificação de leads e agendamento automático.`,
     slug: `chatbot-para/${nicho.slug}`,
     // Template sem conteúdo próprio por segmento: fora do índice até ser enriquecido
     noindex: true,
@@ -57,7 +57,7 @@ export default async function ChatbotParaSegmentoPage({ params }: { params: Prom
     },
     {
       question: `Quanto custa um chatbot com IA para ${nicho.nome.toLowerCase()}?`,
-      answer: `Chatbots partem de ${PRICES.automacao}. O valor varia conforme integrações, quantidade de fluxos e se usa IA generativa. Diagnóstico gratuito antes da proposta.`,
+      answer: `O valor do chatbot varia conforme integrações, quantidade de fluxos e se usa IA generativa. Diagnóstico gratuito antes da proposta.`,
     },
     {
       question: `O chatbot funciona no WhatsApp ou só no site?`,
@@ -98,13 +98,13 @@ export default async function ChatbotParaSegmentoPage({ params }: { params: Prom
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `Chatbot com IA para ${nicho.nome}`, description: `Chatbot inteligente para atendimento automático em ${nicho.nomeCompleto}`, price: PRECO_INICIAL_NUM, slug: `chatbot-para/${nicho.slug}` })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `Chatbot com IA para ${nicho.nome}`, description: `Chatbot inteligente para atendimento automático em ${nicho.nomeCompleto}`, slug: `chatbot-para/${nicho.slug}` })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Início", url: SITE_URL }, { name: `Chatbot para ${nicho.nome}`, url: `${SITE_URL}/chatbot-para/${nicho.slug}` }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <Hero
         titulo={`Chatbot com IA para ${nicho.nome}`}
-        subtitulo={`Atendimento automático 24h no WhatsApp para ${nicho.nomeCompleto}. Qualifica leads, agenda e responde sem humano. Treinado com o conteúdo da sua empresa. ${PRICES.automacao}.`}
+        subtitulo={`Atendimento automático 24h no WhatsApp para ${nicho.nomeCompleto}. Qualifica leads, agenda e responde sem humano. Treinado com o conteúdo da sua empresa.`}
         badge={`Chatbot para ${nicho.nome}`}
         whatsappMsg={whatsappMsg}
         ctaHref="/desenvolvimento-de/chatbot-whatsapp"

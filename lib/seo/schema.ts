@@ -4,9 +4,6 @@ import {
   SITE_DESCRIPTION,
   WHATSAPP_NUMBER,
   LOGO_URL,
-  PRICES,
-  PRECO_INICIAL,
-  PRECO_INICIAL_NUM,
   CIDADE,
   ESTADO,
   ANO_FUNDACAO,
@@ -24,13 +21,6 @@ export const personId = (id: string) => `${SITE_URL}/sobre#${id}`;
 const ofertaServico = (name: string, description: string) => ({
   "@type": "Offer",
   itemOffered: { "@type": "Service", name, description },
-  priceCurrency: "BRL",
-  price: PRECO_INICIAL_NUM,
-  priceSpecification: {
-    "@type": "PriceSpecification",
-    minPrice: Number(PRECO_INICIAL_NUM),
-    priceCurrency: "BRL",
-  },
   availability: "https://schema.org/InStock",
 });
 
@@ -77,7 +67,6 @@ export function siteGraphSchema() {
           addressCountry: "BR",
         },
         areaServed: { "@type": "Country", name: "Brasil" },
-        priceRange: `A partir de ${PRECO_INICIAL}`,
         currenciesAccepted: "BRL",
         paymentAccepted: "PIX, Cartão de Crédito, Boleto Bancário",
         knowsAbout: [
@@ -121,7 +110,7 @@ export function serviceSchema({
 }: {
   name: string;
   description: string;
-  price: string;
+  price?: string;
   slug: string;
 }) {
   return {
@@ -135,7 +124,7 @@ export function serviceSchema({
       name: "Brazil",
     },
     url: `${SITE_URL}/${slug}`,
-    offers: {
+    ...(price && { offers: {
       "@type": "Offer",
       priceCurrency: "BRL",
       price: price.replace(/\D/g, ""),
@@ -146,7 +135,7 @@ export function serviceSchema({
       },
       availability: "https://schema.org/InStock",
       seller: { "@id": ORG_ID },
-    },
+    } }),
   };
 }
 
@@ -271,7 +260,7 @@ export function breadcrumbSchema(
 export const defaultFaqs = [
   {
     question: "Quanto custa desenvolver um software sob medida?",
-    answer: `Na BrandCode Solutions, automações e chatbots com IA partem de ${PRICES.automacao}, sistemas web e ERPs partem de ${PRICES.sistemaWeb} e apps mobile partem de ${PRICES.appMobile}. Orçamento personalizado após entender seu projeto.`,
+    answer: "Na BrandCode Solutions, o valor depende do tipo e da complexidade do projeto. Todo orçamento é personalizado depois de entendermos o que você precisa.",
   },
   {
     question: "Qual o prazo de entrega de um sistema?",

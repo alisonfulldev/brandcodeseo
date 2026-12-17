@@ -5,17 +5,15 @@ import { breadcrumbSchema, ORG_ID } from "@/lib/seo/schema";
 import {
   SITE_URL,
   SITE_NAME,
-  PRICES,
-  PRECO_INICIAL,
   CIDADE,
   ESTADO,
   ANO_FUNDACAO,
   EQUIPE,
   LINKEDIN_URL,
-  WHATSAPP_LINK,
 } from "@/lib/constants";
 import { PROJETOS } from "@/lib/projetos";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import BotaoQualificacao from "@/components/ui/BotaoQualificacao";
 
 export const metadata: Metadata = buildMetadata({
   title: "Sobre a BrandCode Solutions | Software House",
@@ -27,7 +25,7 @@ const fatos = [
   { rotulo: "Fundação", valor: ANO_FUNDACAO },
   { rotulo: "Sede", valor: `${CIDADE}, ${ESTADO}` },
   { rotulo: "Atendimento", valor: "Todo o Brasil, remoto" },
-  { rotulo: "Projetos", valor: `A partir de ${PRECO_INICIAL}` },
+  { rotulo: "Código-fonte", valor: "Do cliente" },
 ];
 
 const etapas = [
@@ -97,8 +95,8 @@ export default function SobrePage() {
                 . Usamos neles a mesma arquitetura e o mesmo processo que aplicamos nos projetos dos clientes.
               </p>
               <p>
-                O atendimento é 100% remoto, por WhatsApp e videochamada, para qualquer cidade do Brasil. Todo projeto
-                parte de {PRECO_INICIAL}, e o valor final é definido em um diagnóstico gratuito.
+                O atendimento é 100% remoto, por WhatsApp e videochamada, para qualquer cidade do Brasil. O valor de cada
+                projeto é definido depois de entendermos o que você precisa.
               </p>
             </div>
             <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -169,26 +167,6 @@ export default function SobrePage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-extrabold text-[#0A1628] mb-4">Nossos preços</h2>
-            <div className="bg-[#0A1628] rounded-2xl p-8 text-white">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-                <div>
-                  <div className="text-sm text-gray-400 mb-1">Automação e IA</div>
-                  <div className="text-2xl font-bold text-blue-400">{PRICES.automacao}</div>
-                </div>
-                <div className="sm:border-x border-blue-900">
-                  <div className="text-sm text-gray-400 mb-1">Sistema Web / ERP</div>
-                  <div className="text-2xl font-bold text-blue-400">{PRICES.sistemaWeb}</div>
-                </div>
-                <div>
-                  <div className="text-sm text-gray-400 mb-1">App Mobile</div>
-                  <div className="text-2xl font-bold text-blue-400">{PRICES.appMobile}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
             <h2 className="text-2xl font-extrabold text-[#0A1628] mb-4">Onde nos encontrar</h2>
             <ul className="space-y-2 text-gray-600">
               <li>
@@ -199,9 +177,9 @@ export default function SobrePage() {
               </li>
               <li>
                 WhatsApp:{" "}
-                <a href={WHATSAPP_LINK} target="_blank" rel="noopener" className="text-blue-600 hover:underline">
+                <BotaoQualificacao className="text-blue-600 hover:underline">
                   (18) 99733-0574
-                </a>
+                </BotaoQualificacao>
               </li>
               <li>Endereço: {CIDADE}, {ESTADO}, Brasil (atendimento remoto)</li>
             </ul>

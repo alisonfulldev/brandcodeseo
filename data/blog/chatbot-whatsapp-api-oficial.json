@@ -61,8 +61,7 @@
           ["Como funciona", "O cliente escolhe opções numeradas", "O cliente escreve do jeito que quiser"],
           ["Melhor para", "Poucos assuntos e bem definidos", "Muitas dúvidas diferentes e perguntas abertas"],
           ["Risco", "Cliente se irrita quando a opção não existe", "Responder algo impreciso se não for bem configurado"],
-          ["Custo mensal extra", "Nenhum além das mensagens", "Uso da API de IA (normalmente centenas de reais)"],
-          ["Desenvolvimento", "A partir de R$ 1.500", "A partir de R$ 1.500"]
+          ["Custo mensal extra", "Nenhum além das mensagens", "Uso da API de IA (normalmente centenas de reais)"]
         ]
       },
       "paragrafosFinais": [
@@ -109,7 +108,7 @@
         "Para ter uma visão completa, separe o custo em duas partes:"
       ],
       "lista": [
-        "**Desenvolvimento (uma vez):** a partir de R$ 1.500. O valor final depende do formato (menu ou IA), das integrações com os seus sistemas e de incluir ou não um painel com vários atendentes.",
+        "**Desenvolvimento (uma vez):** o valor depende do formato (menu ou IA), das integrações com os seus sistemas e de incluir ou não um painel com vários atendentes.",
         "**Operação (por mês):** mensagens de modelo cobradas pela Meta conforme o volume, uso da API de IA quando houver e hospedagem. Para uma empresa pequena ou média que usa o chatbot principalmente para responder clientes, o total costuma ficar em algumas centenas de reais."
       ],
       "paragrafosFinais": [

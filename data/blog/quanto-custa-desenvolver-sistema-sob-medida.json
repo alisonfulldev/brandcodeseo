@@ -1,8 +1,8 @@
 {
   "slug": "quanto-custa-desenvolver-sistema-sob-medida",
   "titulo": "Quanto custa desenvolver um sistema sob medida em 2026?",
-  "descricao": "Quanto custa um sistema, ERP, app ou automação sob medida: a partir de R$ 1.500, o que faz o valor subir, custos mensais escondidos e como economizar sem comprometer a qualidade.",
-  "resumo": "A partir de quanto começa um projeto, o que faz o valor subir, os custos que aparecem depois da entrega e como não pagar caro por um sistema que não resolve.",
+  "descricao": "Quanto custa um sistema, ERP, app ou automação sob medida: do que depende o valor, o que faz o valor subir, custos mensais escondidos e como economizar sem comprometer a qualidade.",
+  "resumo": "Do que depende o valor de um projeto, o que faz o valor subir, os custos que aparecem depois da entrega e como não pagar caro por um sistema que não resolve.",
   "categoria": "Preços",
   "autor": "Alison Lima",
   "publicadoEm": "2026-09-27",
@@ -12,19 +12,19 @@
     {
       "titulo": "A resposta curta",
       "paragrafos": [
-        "Na BrandCode, projetos sob medida começam **a partir de R$ 1.500**. O valor final depende do tamanho do escopo: uma automação que conecta dois sistemas e um ERP que integra fábrica, estoque, fiscal e financeiro são projetos de naturezas completamente diferentes.",
-        "A tabela abaixo mostra os prazos típicos dos projetos mais comuns. Todos partem do mesmo valor de entrada; o que muda é o escopo, definido no diagnóstico gratuito."
+        "Na BrandCode, o valor de um projeto sob medida depende do tamanho do escopo: uma automação que conecta dois sistemas e um ERP que integra fábrica, estoque, fiscal e financeiro são projetos de naturezas completamente diferentes.",
+        "A tabela abaixo mostra os prazos típicos dos projetos mais comuns. O que define o valor é o escopo, combinado no diagnóstico gratuito."
       ],
       "tabela": {
-        "cabecalho": ["Tipo de projeto", "Investimento", "Prazo típico"],
+        "cabecalho": ["Tipo de projeto", "Prazo típico"],
         "linhas": [
-          ["Automação ou chatbot simples", "A partir de R$ 1.500", "1 a 3 semanas"],
-          ["Chatbot com IA integrado ao seu sistema", "A partir de R$ 1.500", "2 a 6 semanas"],
-          ["Sistema de gestão (clientes, pedidos, financeiro)", "A partir de R$ 1.500", "1 a 2 meses"],
-          ["Sistema com vários módulos e integrações", "A partir de R$ 1.500", "2 a 3 meses"],
-          ["ERP sob medida", "A partir de R$ 1.500", "3 a 6 meses"],
-          ["App mobile", "A partir de R$ 1.500", "1,5 a 5 meses"],
-          ["SaaS ou marketplace", "A partir de R$ 1.500", "2 a 4 meses"]
+          ["Automação ou chatbot simples", "1 a 3 semanas"],
+          ["Chatbot com IA integrado ao seu sistema", "2 a 6 semanas"],
+          ["Sistema de gestão (clientes, pedidos, financeiro)", "1 a 2 meses"],
+          ["Sistema com vários módulos e integrações", "2 a 3 meses"],
+          ["ERP sob medida", "3 a 6 meses"],
+          ["App mobile", "1,5 a 5 meses"],
+          ["SaaS ou marketplace", "2 a 4 meses"]
         ]
       },
       "paragrafosFinais": [
@@ -97,18 +97,18 @@
       "titulo": "Exemplo: quanto custaria um sistema para uma clínica",
       "paragrafos": [
         "Imagine uma clínica com seis profissionais que quer agenda online, confirmação automática pelo WhatsApp, cadastro de pacientes e controle financeiro com repasse aos médicos. É um projeto de porte médio: quatro módulos, uma integração principal (WhatsApp) e três perfis de usuário.",
-        "Nesse cenário, o investimento parte de R$ 1.500 e cresce conforme os módulos que entram no escopo, com prazo de 45 a 75 dias, mais cerca de R$ 150 a R$ 300 por mês de hospedagem e mensagens. Se a clínica precisar faturar convênios no padrão TISS, o escopo aumenta. Veja como é um [sistema para clínica](/sistema-para/clinica) em detalhes."
+        "Nesse cenário, o investimento cresce conforme os módulos que entram no escopo, com prazo de 45 a 75 dias, mais cerca de R$ 150 a R$ 300 por mês de hospedagem e mensagens. Se a clínica precisar faturar convênios no padrão TISS, o escopo aumenta. Veja como é um [sistema para clínica](/sistema-para/clinica) em detalhes."
       ]
     },
     {
       "titulo": "Conclusão",
       "paragrafos": [
-        "O preço de um sistema sob medida depende muito mais do que ele precisa fazer do que do nome que ele tem. Com um escopo bem recortado, é possível começar a partir de R$ 1.500 e evoluir conforme o sistema prova o seu valor. O caminho mais seguro é conversar com quem vai desenvolver, sair com uma lista clara do que entra na primeira versão e comparar propostas que descrevem o mesmo escopo."
+        "O preço de um sistema sob medida depende muito mais do que ele precisa fazer do que do nome que ele tem. Com um escopo bem recortado, é possível começar pequeno e evoluir conforme o sistema prova o seu valor. O caminho mais seguro é conversar com quem vai desenvolver, sair com uma lista clara do que entra na primeira versão e comparar propostas que descrevem o mesmo escopo."
       ]
     }
   ],
   "faqs": [
-    { "question": "Qual o valor mínimo para desenvolver um sistema?", "answer": "Na BrandCode, os projetos começam a partir de R$ 1.500, valor que cobre uma automação ou uma primeira versão enxuta de um sistema. O valor final depende do escopo, definido no diagnóstico gratuito." },
+    { "question": "Qual o valor mínimo para desenvolver um sistema?", "answer": "Na BrandCode, o valor depende do escopo: uma automação ou uma primeira versão enxuta de um sistema custa bem menos que um ERP completo. O valor final é definido no diagnóstico gratuito." },
     { "question": "É melhor pagar por hora ou por projeto fechado?", "answer": "Projeto fechado dá previsibilidade quando o escopo está bem definido. Pagamento por hora ou por sprint funciona melhor em produtos que vão mudar muito durante o desenvolvimento, como um SaaS em validação. Muitas empresas combinam os dois: primeira versão fechada e evolução por demanda." },
     { "question": "Por que os orçamentos variam tanto entre empresas?", "answer": "Porque cada uma entendeu um escopo diferente, trabalha com equipes de experiência diferente e inclui ou não itens como testes, documentação, implantação e suporte. Compare propostas item a item, não só pelo valor final." },
     { "question": "Dá para parcelar o desenvolvimento?", "answer": "Sim. O mais comum é dividir o pagamento em etapas vinculadas às entregas, o que também reduz o risco para a empresa contratante." }

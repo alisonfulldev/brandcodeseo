@@ -1,6 +1,6 @@
 "use client";
 
-import { WHATSAPP_URL } from "@/lib/constants";
+import { abrirQualificacao } from "@/components/ui/LeadWizard";
 
 const WA_ICON = (
   <svg
@@ -31,16 +31,14 @@ interface WhatsAppButtonProps {
   fixed?: boolean;
 }
 
-const DEFAULT_MESSAGE =
-  "Olá! Quero um orçamento para desenvolvimento de software. Pode me ajudar?";
 
+// Todos os botões abrem o fluxo de qualificação; `message` ficou sem uso
+// (a mensagem do WhatsApp é montada no fim do fluxo).
 export default function WhatsAppButton({
-  message = DEFAULT_MESSAGE,
   className = "",
   children,
   fixed = false,
 }: WhatsAppButtonProps) {
-  const link = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 
   if (fixed) {
     return (
@@ -70,31 +68,29 @@ export default function WhatsAppButton({
             className="absolute inset-0 rounded-full opacity-50 animate-ping"
             style={{ background: "#25D366" }}
           />
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={abrirQualificacao}
             aria-label="Falar com a BrandCode Solutions no WhatsApp — Fale agora"
-            className="relative z-10 flex items-center justify-center w-14 h-14 rounded-full text-white transition-all duration-200 hover:brightness-110"
+            className="relative z-10 flex items-center justify-center w-14 h-14 rounded-full text-white transition-all duration-200 hover:brightness-110 cursor-pointer"
             style={{ background: "#25D366" }}
           >
             {WA_ICON}
-          </a>
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <a
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 btn-wa font-semibold rounded-full transition-all duration-200 ${className}`}
+    <button
+      type="button"
+      onClick={abrirQualificacao}
+      className={`inline-flex items-center gap-2 btn-wa font-semibold rounded-full transition-all duration-200 cursor-pointer ${className}`}
       style={{ background: "#25D366", color: "#fff" }}
     >
       {WA_ICON_SM}
       {children ?? "Falar no WhatsApp"}
-    </a>
+    </button>
   );
 }

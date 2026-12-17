@@ -70,7 +70,7 @@
       "titulo": "Sistema pronto ou sob medida?",
       "paragrafos": [
         "Vários sistemas de agenda para clínicas já trazem lembretes automáticos. Eles resolvem bem quando a rotina da clínica é simples. O sistema sob medida compensa quando a clínica tem regras próprias — vários profissionais com agendas diferentes, salas e equipamentos compartilhados, convênios, sinal para alguns procedimentos — ou quando quer a confirmação integrada ao prontuário e ao financeiro.",
-        "Na BrandCode, projetos começam **a partir de R$ 1.500**, e um [sistema de agendamento](/desenvolvimento-de/sistema-de-agendamento) com confirmação pelo WhatsApp costuma ser o primeiro módulo de um [sistema para clínica](/sistema-para/clinica)."
+        "Na BrandCode, um [sistema de agendamento](/desenvolvimento-de/sistema-de-agendamento) com confirmação pelo WhatsApp costuma ser o primeiro módulo de um [sistema para clínica](/sistema-para/clinica)."
       ]
     },
     {
@@ -84,7 +84,7 @@
     { "question": "Qual a forma mais eficaz de reduzir faltas?", "answer": "A confirmação ativa no dia anterior, pelo WhatsApp, com botões para confirmar ou remarcar. Ela lembra o paciente e dá a ele um jeito fácil de avisar quando não pode ir, liberando o horário a tempo." },
     { "question": "Posso cobrar pela falta do paciente?", "answer": "Muitas clínicas cobram sinal antecipado em procedimentos longos ou definem uma política de faltas. O importante é informar a regra com clareza no momento do agendamento. Em casos de convênio, consulte as regras do contrato com a operadora." },
     { "question": "Mandar lembrete pelo WhatsApp pode bloquear o número?", "answer": "Com a API oficial do WhatsApp e para pacientes que aceitaram receber mensagens, não. O risco de bloqueio vem de ferramentas não oficiais e de envios em massa sem consentimento." },
-    { "question": "Quanto custa automatizar as confirmações?", "answer": "Na BrandCode, projetos começam a partir de R$ 1.500. Além disso, há o custo das mensagens cobradas pela Meta, que para lembretes de consulta costuma ser baixo." }
+    { "question": "Quanto custa automatizar as confirmações?", "answer": "Na BrandCode, o valor depende do escopo do projeto. Além disso, há o custo das mensagens cobradas pela Meta, que para lembretes de consulta costuma ser baixo." }
   ],
   "relacionados": [
     { "href": "/sistema-para/clinica", "label": "Sistema para clínica" },

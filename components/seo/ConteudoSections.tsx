@@ -1,6 +1,6 @@
 import type { ConteudoPagina } from "@/lib/conteudo";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import { PRECO_INICIAL, SITE_NAME, CIDADE, ESTADO, CONTEUDO_ATUALIZADO_EM } from "@/lib/constants";
+import { SITE_NAME, CIDADE, ESTADO, CONTEUDO_ATUALIZADO_EM } from "@/lib/constants";
 
 interface ConteudoSectionsProps {
   conteudo: ConteudoPagina;
@@ -27,8 +27,8 @@ export function ConteudoIntro({
         <aside aria-label="Resposta rápida" className="mb-12 rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
           <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-2">Resposta rápida</p>
           <p className="text-gray-800 leading-relaxed">
-            {descricao} A {SITE_NAME}, de {CIDADE} ({ESTADO}), desenvolve {nome.toLowerCase()} sob medida
-            a partir de {PRECO_INICIAL}, com prazo típico de {prazo}. O código-fonte fica com o cliente e não há
+            {descricao} A {SITE_NAME}, de {CIDADE} ({ESTADO}), desenvolve {nome.toLowerCase()} sob medida,
+            com prazo típico de {prazo}. O código-fonte fica com o cliente e não há
             mensalidade de licença.
           </p>
           <p className="mt-3 text-xs text-gray-500">
@@ -90,12 +90,8 @@ export function ConteudoDetalhes({ conteudo, nome, whatsappMsg }: ConteudoSectio
           <h2 className="text-2xl font-extrabold text-[#0A1628] mb-3 text-center">
             Quanto custa {nome.toLowerCase()}?
           </h2>
-          <p className="text-center mb-2">
-            <span className="text-sm text-gray-500">A partir de </span>
-            <span className="text-4xl font-extrabold text-[#0A1628]">{PRECO_INICIAL}</span>
-          </p>
-          <p className="text-gray-500 text-sm text-center mb-10">
-            O valor final depende do escopo e é definido no diagnóstico gratuito. Prazo típico: {conteudo.prazo}
+          <p className="text-gray-500 text-sm text-center mb-10 max-w-2xl mx-auto">
+            O valor depende do escopo do projeto e é definido depois de entendermos o que você precisa. Prazo típico: {conteudo.prazo}
           </p>
           <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wide text-center mb-4">Opções de projeto</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">

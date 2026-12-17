@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, PRECO_INICIAL, WHATSAPP_LINK, CIDADE, ESTADO, ANO_FUNDACAO, EQUIPE, LINKEDIN_URL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, WHATSAPP_LINK, CIDADE, ESTADO, ANO_FUNDACAO, EQUIPE, LINKEDIN_URL } from "@/lib/constants";
 import { PROJETOS } from "@/lib/projetos";
 import { tipoIndexavel, nichoIndexavel } from "@/lib/conteudo";
 import { getPosts } from "@/lib/blog";
@@ -25,7 +25,7 @@ export function GET() {
 
   const body = `# ${SITE_NAME}
 
-> Software house brasileira, fundada em ${ANO_FUNDACAO} em ${CIDADE} (${ESTADO}), que desenvolve software sob medida para empresas: sistemas web, ERP, CRM, apps mobile, chatbots de WhatsApp, automação de processos e soluções com inteligência artificial. Projetos a partir de ${PRECO_INICIAL}; o valor final é definido em um diagnóstico gratuito.
+> Software house brasileira, fundada em ${ANO_FUNDACAO} em ${CIDADE} (${ESTADO}), que desenvolve software sob medida para empresas: sistemas web, ERP, CRM, apps mobile, chatbots de WhatsApp, automação de processos e soluções com inteligência artificial. O valor de cada projeto é definido depois de entender o que o cliente precisa.
 
 - O código-fonte é do cliente, sem mensalidade de licença.
 - Atendimento remoto para todo o Brasil.

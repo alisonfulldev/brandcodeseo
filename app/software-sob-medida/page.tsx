@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, PRICES, PRECO_INICIAL_NUM } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import Hero from "@/components/sections/Hero";
 import FAQ from "@/components/sections/FAQ";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -10,7 +10,7 @@ import { hrefSistemaPara } from "@/lib/rotas";
 
 export const metadata: Metadata = buildMetadata({
   title: "Software Sob Medida para Empresas",
-  description: `Desenvolvemos sistemas web, apps mobile, chatbots com IA e automações 100% personalizados. Código-fonte seu, sem mensalidade de licença. ${PRICES.sistemaWeb}.`,
+  description: `Desenvolvemos sistemas web, apps mobile, chatbots com IA e automações 100% personalizados. Código-fonte seu, sem mensalidade de licença.`,
   slug: "software-sob-medida",
   keywords: [
     "software sob medida",
@@ -29,42 +29,36 @@ const servicos = [
   {
     slug: "sistema-de-gestao",
     titulo: "Sistemas de Gestão (ERP)",
-    preco: PRICES.sistemaWeb,
     desc: "ERP, CRM e sistemas de gestão integrados com todos os módulos que o seu processo precisa. Sem limitações de plataforma genérica.",
     href: "/desenvolvimento-de/erp",
   },
   {
     slug: "app-mobile",
     titulo: "App Mobile iOS e Android",
-    preco: PRICES.appMobile,
     desc: "Aplicativos nativos e híbridos para iOS e Android. Da ideia à publicação na App Store e Google Play.",
     href: "/desenvolvimento-de/app-mobile",
   },
   {
     slug: "chatbot-com-ia",
     titulo: "Chatbot com IA e Automações",
-    preco: PRICES.automacao,
     desc: "Chatbots com IA para WhatsApp e site, automações de processos com N8N, Make e desenvolvimento custom.",
     href: "/desenvolvimento-de/chatbot-com-ia",
   },
   {
     slug: "saas",
     titulo: "Plataformas SaaS e Marketplaces",
-    preco: PRICES.sistemaWeb,
     desc: "Produtos digitais completos: SaaS multi-tenant, marketplaces, plataformas EAD e sistemas de assinaturas.",
     href: "/desenvolvimento-de/saas",
   },
   {
     slug: "ia-para-negocios",
     titulo: "Inteligência Artificial",
-    preco: PRICES.ia,
     desc: "Agentes de IA, RAG com base de conhecimento, análise de dados com IA e modelos personalizados.",
     href: "/desenvolvimento-de/ia-para-negocios",
   },
   {
     slug: "api-e-integracoes",
     titulo: "APIs e Integrações",
-    preco: PRICES.sistemaWeb,
     desc: "Integramos seus sistemas existentes: ERPs, e-commerces, marketplaces e qualquer ferramenta via API.",
     href: "/desenvolvimento-de/api-e-integracoes",
   },
@@ -111,7 +105,7 @@ const faqs = [
   },
   {
     question: "Quanto custa desenvolver um software sob medida?",
-    answer: `Depende do tipo e complexidade: automações e chatbots partem de ${PRICES.automacao}, sistemas web partem de ${PRICES.sistemaWeb} e apps mobile partem de ${PRICES.appMobile}. Fazemos diagnóstico gratuito e apresentamos proposta com escopo e valor fixos antes de qualquer comprometimento.`,
+    answer: `Depende do tipo e da complexidade do projeto. Fazemos diagnóstico gratuito e apresentamos proposta com escopo e valor fixos antes de qualquer comprometimento.`,
   },
   {
     question: "Qual o prazo para ter o software pronto?",
@@ -149,13 +143,13 @@ const segmentos = [
 export default function SoftwareSobMedidaPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: "Software Sob Medida", description: "Desenvolvimento de sistemas, apps mobile, chatbots com IA e automações 100% personalizados para empresas.", price: PRECO_INICIAL_NUM, slug: "software-sob-medida" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: "Software Sob Medida", description: "Desenvolvimento de sistemas, apps mobile, chatbots com IA e automações 100% personalizados para empresas.", slug: "software-sob-medida" })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Início", url: SITE_URL }, { name: "Software Sob Medida", url: `${SITE_URL}/software-sob-medida` }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <Hero
         titulo="Software Sob Medida para Sua Empresa"
-        subtitulo={`Sistemas web, apps mobile, chatbots com IA e automações 100% personalizados. Código-fonte entregue, sem mensalidade de licença. ${PRICES.sistemaWeb}.`}
+        subtitulo={`Sistemas web, apps mobile, chatbots com IA e automações 100% personalizados. Código-fonte entregue, sem mensalidade de licença.`}
         badge="Software Sob Medida"
         whatsappMsg={whatsappMsg}
         ctaHref="/contato"
@@ -178,7 +172,6 @@ export default function SoftwareSobMedidaPage() {
                 className="bg-gray-50 border border-gray-100 rounded-2xl p-6 hover:border-blue-300 hover:bg-blue-50 transition-all group"
               >
                 <h3 className="font-bold text-[#0A1628] mb-1 group-hover:text-blue-700 transition-colors">{s.titulo}</h3>
-                <p className="text-blue-600 text-xs font-medium mb-2">{s.preco}</p>
                 <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
               </Link>
             ))}

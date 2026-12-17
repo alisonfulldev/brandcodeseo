@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, WHATSAPP_LINK, SITE_NAME } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import BotaoQualificacao from "@/components/ui/BotaoQualificacao";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 
 export const metadata: Metadata = buildMetadata({
@@ -44,15 +45,12 @@ export default function ContatoPage() {
               <p className="text-gray-400 text-sm mb-6">
                 A forma mais rápida. Respondemos em minutos durante horário comercial.
               </p>
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BotaoQualificacao
                 className="block w-full btn-wa font-semibold py-3 rounded-full text-sm"
                 style={{ background: "#25D366", color: "#fff" }}
               >
                 Abrir WhatsApp
-              </a>
+              </BotaoQualificacao>
               <p className="mt-3 text-xs text-gray-500">(18) 9 9733-0574</p>
             </div>
 

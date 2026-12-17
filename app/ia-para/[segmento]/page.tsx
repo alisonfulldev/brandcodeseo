@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, PRICES, PRECO_INICIAL_NUM } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import nichos from "@/data/nichos.json";
 import Hero from "@/components/sections/Hero";
 import FAQ from "@/components/sections/FAQ";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   return buildMetadata({
     title: `IA para ${nicho.nome} | Inteligência Artificial Personalizada`,
-    description: `Implementamos inteligência artificial para ${nicho.nome.toLowerCase()}: chatbots, automação de atendimento, análise de dados e agentes autônomos. ${PRICES.ia}.`,
+    description: `Implementamos inteligência artificial para ${nicho.nome.toLowerCase()}: chatbots, automação de atendimento, análise de dados e agentes autônomos.`,
     slug: `ia-para/${nicho.slug}`,
     // Template sem conteúdo próprio por segmento: fora do índice até ser enriquecido
     noindex: true,
@@ -55,7 +55,7 @@ export default async function IaParaSegmentoPage({ params }: { params: Promise<P
     },
     {
       question: `Qual o investimento para implementar IA em ${nicho.nome.toLowerCase()}?`,
-      answer: `Soluções de IA partem de ${PRICES.ia}. O valor varia conforme a complexidade: chatbot simples, agente autônomo completo ou IA com base de conhecimento proprietária. Diagnóstico gratuito antes da proposta.`,
+      answer: `O valor de uma solução de IA varia conforme a complexidade: chatbot simples, agente autônomo completo ou IA com base de conhecimento proprietária. Diagnóstico gratuito antes da proposta.`,
     },
     {
       question: `A IA vai responder com informações erradas para meus clientes?`,
@@ -89,13 +89,13 @@ export default async function IaParaSegmentoPage({ params }: { params: Promise<P
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `IA para ${nicho.nome}`, description: `Inteligência artificial personalizada para ${nicho.nomeCompleto}`, price: PRECO_INICIAL_NUM, slug: `ia-para/${nicho.slug}` })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `IA para ${nicho.nome}`, description: `Inteligência artificial personalizada para ${nicho.nomeCompleto}`, slug: `ia-para/${nicho.slug}` })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Início", url: SITE_URL }, { name: `IA para ${nicho.nome}`, url: `${SITE_URL}/ia-para/${nicho.slug}` }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <Hero
         titulo={`Inteligência Artificial para ${nicho.nome}`}
-        subtitulo={`Chatbots com IA, agentes autônomos e automações inteligentes para ${nicho.nomeCompleto}. Atendimento 24h, análise de dados e decisões automáticas. ${PRICES.ia}.`}
+        subtitulo={`Chatbots com IA, agentes autônomos e automações inteligentes para ${nicho.nomeCompleto}. Atendimento 24h, análise de dados e decisões automáticas.`}
         badge={`IA para ${nicho.nome}`}
         whatsappMsg={whatsappMsg}
         ctaHref="/desenvolvimento-de/ia-para-negocios"

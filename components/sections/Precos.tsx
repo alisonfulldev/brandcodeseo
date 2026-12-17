@@ -1,4 +1,4 @@
-import { WHATSAPP_URL, PRECO_INICIAL } from "@/lib/constants";
+import BotaoQualificacao from "@/components/ui/BotaoQualificacao";
 
 const CHECK_ICON = (
   <svg
@@ -103,7 +103,7 @@ export default function Precos() {
             className="font-bold"
             style={{ fontSize: "2.5rem", letterSpacing: "-0.02em", color: "#F8FAFC" }}
           >
-            Preços claros. Sem surpresas.
+            Escolha o tipo de projeto
           </h2>
           <div
             style={{
@@ -114,14 +114,7 @@ export default function Precos() {
               margin: "12px auto 0",
             }}
           />
-          <p
-            className="mt-6 font-bold"
-            style={{ fontSize: "1.5rem", letterSpacing: "-0.01em", color: "#F8FAFC" }}
-          >
-            Todos os projetos a partir de{" "}
-            <span style={{ color: "#60A5FA" }}>{PRECO_INICIAL}</span>
-          </p>
-          <p className="mt-2 text-base max-w-2xl mx-auto" style={{ color: "#CBD5E1" }}>
+          <p className="mt-6 text-lg max-w-2xl mx-auto" style={{ color: "#CBD5E1" }}>
             Orçamento personalizado após entender seu projeto.
           </p>
         </div>
@@ -190,10 +183,7 @@ export default function Precos() {
                 ))}
               </ul>
 
-              <a
-                href={`${WHATSAPP_URL}?text=${encodeURIComponent(plano.msg)}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BotaoQualificacao
                 className={`w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full font-semibold text-sm transition-all duration-200 hover:opacity-90 active:scale-95 ${!plano.destaque ? "btn-wa" : ""}`}
                 style={
                   plano.destaque
@@ -203,7 +193,7 @@ export default function Precos() {
               >
                 {WA_ICON}
                 Quero um orçamento
-              </a>
+              </BotaoQualificacao>
             </div>
           ))}
         </div>
@@ -216,18 +206,13 @@ export default function Precos() {
           <p className="text-base mb-8 max-w-xl mx-auto" style={{ color: "#CBD5E1" }}>
             Fale com um especialista. Em 10 minutos a gente entende seu problema e indica a solução técnica certa.
           </p>
-          <a
-            href={`${WHATSAPP_URL}?text=${encodeURIComponent(
-              "Olá! Preciso de ajuda para entender qual solução de software é certa para minha empresa."
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <BotaoQualificacao
             className="inline-flex items-center gap-2 btn-wa py-4 px-8 rounded-full font-bold text-base transition-all duration-200 active:scale-95"
             style={{ background: "#25D366", color: "#fff" }}
           >
             {WA_ICON}
             Falar com especialista
-          </a>
+          </BotaoQualificacao>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, PRICES, WHATSAPP_LINK } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import Hero from "@/components/sections/Hero";
 import Diferenciais from "@/components/sections/Diferenciais";
 import Precos from "@/components/sections/Precos";
@@ -9,12 +9,13 @@ import FAQ from "@/components/sections/FAQ";
 import NichosGrid from "@/components/sections/NichosGrid";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LeadWizard from "@/components/ui/LeadWizard";
+import BotaoQualificacao from "@/components/ui/BotaoQualificacao";
 import Link from "next/link";
 
 export const metadata: Metadata = buildMetadata({
   title: "Software House: Sistemas, Apps e IA",
   description:
-    "Software house que desenvolve sistemas web, apps, chatbots com IA e automações sob medida para empresas. Projetos a partir de R$ 1.500.",
+    "Software house que desenvolve sistemas web, apps, chatbots com IA e automações sob medida para empresas. Código-fonte seu e protótipo antes de investir.",
   keywords: [
     "software house",
     "desenvolvimento de software",
@@ -32,7 +33,8 @@ export const metadata: Metadata = buildMetadata({
 const homeFaqs = [
   {
     question: "Quanto custa desenvolver um software sob medida?",
-    answer: `Os valores variam conforme a complexidade. Automações e chatbots com IA partem de ${PRICES.automacao}. Sistemas web e ERPs partem de ${PRICES.sistemaWeb}. Apps mobile partem de ${PRICES.appMobile}. Todos com orçamento personalizado após entender seu projeto. Fale pelo WhatsApp para receber uma proposta.`,
+    answer:
+      "O valor depende do tipo e da complexidade do projeto: quantidade de telas, integrações, uso de IA e prazo. Todo orçamento é personalizado depois de entendermos o que você precisa. Clique em \"Quero um orçamento\", responda algumas perguntas rápidas e falamos pelo WhatsApp.",
   },
   {
     question: "Qual o prazo de entrega de um sistema?",
@@ -72,7 +74,7 @@ const homeFaqs = [
   {
     question: "Como funciona o protótipo?",
     answer:
-      "Depois de uma conversa rápida, fazemos uma reunião para entender seu negócio e criamos as telas principais do seu sistema em até 5 dias úteis. Você testa, pede um ajuste e recebe o orçamento completo. O protótipo custa R$ 500 e o valor é abatido se você fechar o projeto.",
+      "Depois de uma conversa rápida, fazemos uma reunião para entender seu negócio e criamos as telas principais do seu sistema em até 5 dias úteis. Você testa, pede um ajuste e recebe o orçamento completo. Se você fechar o projeto, o valor do protótipo é abatido.",
   },
 ];
 
@@ -129,7 +131,6 @@ const servicos = [
   {
     href: "/software-sob-medida",
     titulo: "Sistema Web e ERP",
-    preco: PRICES.sistemaWeb,
     desc: "Sistemas de gestão, ERPs, CRMs e plataformas web 100% personalizadas. Seu processo, sua regra, seu sistema.",
     icon: <IconCode />,
     destaque: false,
@@ -137,7 +138,6 @@ const servicos = [
   {
     href: "/desenvolvimento-de/app-mobile",
     titulo: "App Mobile",
-    preco: PRICES.appMobile,
     desc: "Aplicativos iOS e Android sob medida. Do app de gestão interno ao produto digital voltado ao consumidor final.",
     icon: <IconMobile />,
     destaque: true,
@@ -145,7 +145,6 @@ const servicos = [
   {
     href: "/desenvolvimento-de/chatbot-whatsapp",
     titulo: "Chatbot e IA",
-    preco: PRICES.automacao,
     desc: "Chatbot com IA para WhatsApp, atendimento automatizado 24h e agentes inteligentes que resolvem sem humano.",
     icon: <IconBot />,
     destaque: false,
@@ -153,7 +152,6 @@ const servicos = [
   {
     href: "/desenvolvimento-de/automacao-de-processos",
     titulo: "Automação",
-    preco: PRICES.automacao,
     desc: "Elimine processos manuais com N8N, RPA e integrações. Conectamos qualquer ferramenta que você já usa.",
     icon: <IconGear />,
     destaque: false,
@@ -161,7 +159,6 @@ const servicos = [
   {
     href: "/desenvolvimento-de/api-e-integracoes",
     titulo: "APIs e Integrações",
-    preco: PRICES.automacao,
     desc: "Conectamos seus sistemas, ERPs, marketplaces e ferramentas com APIs robustas. Zero importação manual.",
     icon: <IconAPI />,
     destaque: false,
@@ -353,7 +350,7 @@ export default function HomePage() {
                     {s.desc}
                   </p>
                   <span className="text-sm font-bold" style={{ color: "#3B82F6" }}>
-                    {s.preco} →
+                    Saiba mais →
                   </span>
                 </Link>
               </AnimatedSection>
@@ -401,15 +398,12 @@ export default function HomePage() {
               <div className="text-center md:text-left">
                 <div
                   className="font-extrabold"
-                  style={{ fontSize: "3rem", letterSpacing: "-0.02em", color: "#F8FAFC", lineHeight: 1 }}
+                  style={{ fontSize: "2.5rem", letterSpacing: "-0.02em", color: "#F8FAFC", lineHeight: 1.1 }}
                 >
-                  R$ 500
+                  Em até 5 dias úteis
                 </div>
-                <p className="mt-3 text-sm font-semibold" style={{ color: "#93C5FD" }}>
-                  pronto em até 5 dias úteis
-                </p>
-                <p className="mt-1 text-sm" style={{ color: "#CBD5E1" }}>
-                  se você fechar o projeto, o valor é abatido
+                <p className="mt-3 text-sm" style={{ color: "#CBD5E1" }}>
+                  se você fechar o projeto, o valor do protótipo é abatido
                 </p>
                 <div className="mt-6">
                   <LeadWizard ctaLabel="Quero o protótipo do meu sistema" variant="hero" />
@@ -504,16 +498,13 @@ export default function HomePage() {
             <p className="text-sm mb-10" style={{ color: "#94A3B8" }}>
               Sem compromisso. Sem enrolação. Só resultado.
             </p>
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
+            <BotaoQualificacao
               className="inline-flex items-center gap-3 btn-wa font-bold text-lg transition-all duration-200 active:scale-95"
               style={{ background: "#25D366", color: "#fff", borderRadius: "8px", padding: "14px 32px" }}
             >
               <IconWA />
               Quero o protótipo do meu sistema
-            </a>
+            </BotaoQualificacao>
             <div className="mt-6 flex flex-wrap justify-center gap-6 text-xs" style={{ color: "#94A3B8" }}>
               {["Resposta em até 1h", "Valor do protótipo abatido no projeto", "Código-fonte seu"].map((t) => (
                 <span key={t} className="flex items-center gap-1.5">

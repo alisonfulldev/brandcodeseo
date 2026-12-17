@@ -3,43 +3,34 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef, useEffect, useCallback } from "react";
-import { WHATSAPP_URL, SITE_NAME, PRICES } from "@/lib/constants";
-
-const WA_MSG_ORCAMENTO = encodeURIComponent(
-  "Olá! Quero solicitar um orçamento para desenvolvimento de software. Pode me ajudar?"
-);
-const WA_ORCAMENTO = `${WHATSAPP_URL}?text=${WA_MSG_ORCAMENTO}`;
+import { SITE_NAME } from "@/lib/constants";
+import { abrirQualificacao } from "@/components/ui/LeadWizard";
 
 const servicos = [
   {
     href: "/software-sob-medida",
     label: "Software Sob Medida",
     desc: "Sistemas web, apps e plataformas personalizadas",
-    preco: PRICES.sistemaWeb,
   },
   {
     href: "/desenvolvimento-de/app-mobile",
     label: "App Mobile",
     desc: "Aplicativos iOS e Android sob medida",
-    preco: PRICES.appMobile,
   },
   {
     href: "/desenvolvimento-de/chatbot-whatsapp",
     label: "Automação de Atendimento",
     desc: "Chatbot e automação de WhatsApp com IA",
-    preco: PRICES.automacao,
   },
   {
     href: "/desenvolvimento-de/ia-para-negocios",
     label: "Inteligência Artificial",
     desc: "Agentes, chatbots e automações com IA",
-    preco: PRICES.ia,
   },
   {
     href: "/desenvolvimento-de/automacao-de-processos",
     label: "Automação de Processos",
     desc: "RPA, N8N e integração entre sistemas",
-    preco: PRICES.automacao,
   },
 ] as const;
 
@@ -165,12 +156,6 @@ export default function Header() {
                       <span className="text-xs mt-0.5" style={{ color: "#94A3B8" }}>
                         {s.desc}
                       </span>
-                      <span
-                        className="text-xs font-medium mt-1"
-                        style={{ color: "#3B82F6" }}
-                      >
-                        {s.preco}
-                      </span>
                     </Link>
                   ))}
                   <div
@@ -206,16 +191,15 @@ export default function Header() {
 
           {/* CTA desktop */}
           <div className="hidden md:flex items-center gap-3 flex-shrink-0">
-            <a
-              href={WA_ORCAMENTO}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 btn-wa text-white text-sm font-semibold px-5 py-2 rounded-md transition-all duration-200"
+            <button
+              type="button"
+              onClick={abrirQualificacao}
+              className="inline-flex items-center gap-2 btn-wa text-white text-sm font-semibold px-5 py-2 rounded-md transition-all duration-200 cursor-pointer"
               style={{ background: "#25D366", color: "#fff" }}
             >
               {WA_ICON}
               Solicitar orçamento
-            </a>
+            </button>
           </div>
 
           {/* Hamburger mobile */}
@@ -273,9 +257,6 @@ export default function Header() {
                     <span className="text-sm font-medium" style={{ color: "#F8FAFC" }}>
                       {s.label}
                     </span>
-                    <span className="text-xs" style={{ color: "#3B82F6" }}>
-                      {s.preco}
-                    </span>
                   </Link>
                 ))}
               </div>
@@ -297,16 +278,15 @@ export default function Header() {
               className="mt-3 pt-3"
               style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
             >
-              <a
-                href={WA_ORCAMENTO}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full btn-wa text-white text-sm font-bold py-3 rounded-md transition-colors"
+              <button
+                type="button"
+                onClick={() => { setMenuOpen(false); abrirQualificacao(); }}
+                className="flex items-center justify-center gap-2 w-full btn-wa text-white text-sm font-bold py-3 rounded-md transition-colors cursor-pointer"
                 style={{ background: "#25D366", color: "#fff" }}
               >
                 {WA_ICON}
                 Solicitar orçamento
-              </a>
+              </button>
             </div>
           </nav>
         </div>

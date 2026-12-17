@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, PRECO_INICIAL, PRECO_INICIAL_NUM } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { getConteudoNicho, nichoIndexavel, hrefSistemaPara, NICHOS_FUNDIDOS } from "@/lib/conteudo";
 import { artigosRelacionados } from "@/lib/blog";
 import nichos from "@/data/nichos.json";
@@ -53,7 +53,6 @@ export default async function SistemaParaSegmentoPage({ params }: { params: Prom
   ];
 
   const whatsappMsg = `Olá! Preciso de um sistema para ${nicho.nome.toLowerCase()}. Pode me passar um orçamento?`;
-  const precoInicial = PRECO_INICIAL_NUM;
 
   const nichosIndexaveis = nichos.filter((n) => nichoIndexavel(n.slug) && n.slug !== nicho.slug);
   const indice = nichos.findIndex((n) => n.slug === nicho.slug);
@@ -75,13 +74,13 @@ export default async function SistemaParaSegmentoPage({ params }: { params: Prom
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `Sistema para ${nicho.nome}`, description: nicho.descricao, price: precoInicial, slug: `sistema-para/${nicho.slug}` })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `Sistema para ${nicho.nome}`, description: nicho.descricao, slug: `sistema-para/${nicho.slug}` })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Início", url: SITE_URL }, { name: `Sistema para ${nicho.nome}`, url: `${SITE_URL}/sistema-para/${nicho.slug}` }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <Hero
         titulo={`Sistema para ${nicho.nome} — 100% Personalizado`}
-        subtitulo={`${nicho.descricao} Código-fonte entregue, suporte incluso e sem dependência de fornecedor. A partir de ${PRECO_INICIAL}.`}
+        subtitulo={`${nicho.descricao} Código-fonte entregue, suporte incluso e sem dependência de fornecedor.`}
         badge={`Sistema para ${nicho.nome}`}
         whatsappMsg={whatsappMsg}
         ctaHref="/software-sob-medida"

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PRICES } from "@/lib/constants";
 import LeadWizard from "@/components/ui/LeadWizard";
 
 interface HeroProps {
@@ -117,7 +116,7 @@ export default function Hero({
               className="text-sm font-medium transition-colors hover:underline underline-offset-4"
               style={{ color: "#94A3B8" }}
             >
-              Ver preços e planos →
+              Ver soluções →
             </Link>
           )}
         </div>
@@ -127,7 +126,7 @@ export default function Hero({
           {[
             "Código-fonte entregue",
             "Sem mensalidade de licença",
-            `Sistemas ${PRICES.sistemaWeb}`,
+            "3 meses de suporte incluso",
             seloOferta,
           ].map((item) => (
             <div key={item} className="flex items-center gap-1.5">

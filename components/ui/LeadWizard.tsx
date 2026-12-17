@@ -52,17 +52,16 @@ const WA_ICON = (
   </svg>
 );
 
-interface LeadWizardProps {
-  ctaLabel?: string;
-  fallbackMsg?: string;
-  variant?: "hero" | "inline";
+// Fluxo de qualificação único do site: um só modal (LeadWizardModal, montado no
+// layout) que qualquer botão abre com abrirQualificacao(). Nenhum botão leva
+// direto ao WhatsApp; o WhatsApp só abre no fim do fluxo.
+const EVENTO_ABRIR = "bc:abrir-qualificacao";
+
+export function abrirQualificacao() {
+  window.dispatchEvent(new Event(EVENTO_ABRIR));
 }
 
-export default function LeadWizard({
-  ctaLabel = "Quero meu diagnóstico gratuito",
-  fallbackMsg = "Olá! Vim pelo site e quero um diagnóstico gratuito.",
-  variant = "hero",
-}: LeadWizardProps) {
+export function LeadWizardModal() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [segmento, setSegmento] = useState("");
@@ -74,6 +73,12 @@ export default function LeadWizard({
   const [investimento, setInvestimento] = useState("");
   const [frase, setFrase] = useState("");
   const [erroInvestimento, setErroInvestimento] = useState(false);
+
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener(EVENTO_ABRIR, abrir);
+    return () => window.removeEventListener(EVENTO_ABRIR, abrir);
+  }, []);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -167,27 +172,6 @@ export default function LeadWizard({
 
   return (
     <>
-      {/* Trigger button */}
-      <button
-        onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-2.5 font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98] ${
-          variant === "hero"
-            ? "text-base w-full sm:w-auto justify-center"
-            : "text-sm"
-        }`}
-        style={{
-          background: "#25D366",
-          color: "#fff",
-          borderRadius: "8px",
-          padding: variant === "hero" ? "14px 32px" : "10px 20px",
-          border: "none",
-          cursor: "pointer",
-        }}
-      >
-        {WA_ICON}
-        {ctaLabel}
-      </button>
-
       {/* Modal */}
       {open && (
         <div
@@ -577,6 +561,43 @@ export default function LeadWizard({
           </div>
         </div>
       )}
+    </>
+  );
+}
+
+interface LeadWizardProps {
+  ctaLabel?: string;
+  fallbackMsg?: string;
+  variant?: "hero" | "inline";
+}
+
+export default function LeadWizard({
+  ctaLabel = "Quero um orçamento",
+  variant = "hero",
+}: LeadWizardProps) {
+  return (
+    <>
+      {/* Trigger button */}
+      <button
+        onClick={abrirQualificacao}
+        className={`inline-flex items-center gap-2.5 font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98] ${
+          variant === "hero"
+            ? "text-base w-full sm:w-auto justify-center"
+            : "text-sm"
+        }`}
+        style={{
+          background: "#25D366",
+          color: "#fff",
+          borderRadius: "8px",
+          padding: variant === "hero" ? "14px 32px" : "10px 20px",
+          border: "none",
+          cursor: "pointer",
+        }}
+      >
+        {WA_ICON}
+        {ctaLabel}
+      </button>
+
     </>
   );
 }

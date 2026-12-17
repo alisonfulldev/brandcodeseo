@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { SITE_URL, PRECO_INICIAL, PRECO_INICIAL_NUM } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { getConteudoTipo, tipoIndexavel, nichoIndexavel, hrefSistemaPara } from "@/lib/conteudo";
 import { artigosRelacionados } from "@/lib/blog";
 import tiposSoftware from "@/data/tipos-software.json";
@@ -52,7 +52,6 @@ export default async function DesenvolvimentoDeTipoPage({ params }: { params: Pr
   ];
 
   const whatsappMsg = `Olá! Preciso de desenvolvimento de ${software.nome.toLowerCase()}. Pode me passar um orçamento?`;
-  const precoInicial = PRECO_INICIAL_NUM;
 
   const indice = tiposSoftware.findIndex((t) => t.slug === software.slug);
   const tiposRelacionados = tiposSoftware
@@ -78,13 +77,13 @@ export default async function DesenvolvimentoDeTipoPage({ params }: { params: Pr
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `Desenvolvimento de ${software.nome}`, description: software.descricao, price: precoInicial, slug: `desenvolvimento-de/${software.slug}` })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema({ name: `Desenvolvimento de ${software.nome}`, description: software.descricao, slug: `desenvolvimento-de/${software.slug}` })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Início", url: SITE_URL }, { name: `Desenvolvimento de ${software.nome}`, url: `${SITE_URL}/desenvolvimento-de/${software.slug}` }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <Hero
         titulo={`Desenvolvimento de ${software.nome} Sob Medida`}
-        subtitulo={`${software.descricao} Código-fonte entregue, arquitetura escalável e suporte real. A partir de ${PRECO_INICIAL}.`}
+        subtitulo={`${software.descricao} Código-fonte entregue, arquitetura escalável e suporte real.`}
         badge={`Desenvolvimento de ${software.nome}`}
         whatsappMsg={whatsappMsg}
         ctaHref="/software-sob-medida"

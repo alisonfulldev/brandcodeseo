@@ -52,7 +52,7 @@
       "paragrafos": [
         "Existem bons ERPs prontos para pequenas empresas, cobrados por mensalidade. Eles são a melhor escolha quando o seu processo é parecido com o da maioria das empresas do setor e você precisa começar rápido.",
         "O ERP sob medida passa a fazer sentido quando o sistema pronto obriga a equipe a manter planilhas paralelas, quando você precisa de uma regra que nenhum produto tem — preço por cliente, produção sob encomenda, comissão por equipe — ou quando a mensalidade por usuário começa a pesar. Explicamos essa comparação em detalhes no artigo [sistema pronto ou sob medida](/blog/sistema-pronto-ou-sob-medida).",
-        "Na BrandCode, projetos de sistema sob medida começam **a partir de R$ 1.500**, com a primeira versão focada no módulo que resolve a dor principal. O código-fonte é seu e não há mensalidade de licença."
+        "Na BrandCode, projetos de sistema sob medida começam com a primeira versão focada no módulo que resolve a dor principal. O código-fonte é seu e não há mensalidade de licença."
       ]
     },
     {
@@ -83,7 +83,7 @@
     { "question": "Qual a diferença entre ERP e sistema de gestão?", "answer": "Na prática, os termos se sobrepõem. Costuma-se chamar de sistema de gestão uma solução mais enxuta, com vendas, financeiro e estoque, e de ERP um sistema que integra todos os departamentos, inclusive produção, compras e fiscal completo." },
     { "question": "Empresa com 3 funcionários precisa de ERP?", "answer": "Normalmente precisa de um sistema simples de vendas e financeiro, não de um ERP completo. O mais importante é sair das planilhas soltas e ter as informações em um único lugar." },
     { "question": "Consigo migrar minhas planilhas para o ERP?", "answer": "Sim. Clientes, produtos, saldos e contas em aberto são importados de planilhas. Vale organizar os dados antes, removendo duplicidades, para o sistema começar limpo." },
-    { "question": "Quanto custa um ERP sob medida para pequena empresa?", "answer": "Na BrandCode, projetos começam a partir de R$ 1.500. O valor final depende dos módulos e integrações que entram no escopo, definido no diagnóstico gratuito." }
+    { "question": "Quanto custa um ERP sob medida para pequena empresa?", "answer": "Na BrandCode, o valor depende dos módulos e integrações que entram no escopo, definido no diagnóstico gratuito." }
   ],
   "relacionados": [
     { "href": "/desenvolvimento-de/erp", "label": "ERP sob medida" },
