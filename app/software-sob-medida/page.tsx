@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/constants";
 import Hero from "@/components/sections/Hero";
 import FAQ from "@/components/sections/FAQ";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import SecoesExtras from "@/components/seo/SecoesExtras";
 import Link from "next/link";
 import { hrefSistemaPara } from "@/lib/rotas";
 
@@ -205,6 +206,8 @@ export default function SoftwareSobMedidaPage() {
           </div>
         </div>
       </section>
+
+      <SecoesExtras slug="software-sob-medida" />
 
       {/* Processo */}
       <section className="py-20 bg-white">

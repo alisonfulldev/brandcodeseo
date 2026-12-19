@@ -7,7 +7,7 @@ import nichos from "@/data/nichos.json";
 import { hrefSistemaPara } from "@/lib/rotas";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Software por Segmento | Sistemas para Todo Tipo de Negócio",
+  title: "Sistemas por Segmento de Empresa",
   description:
     "Encontre o sistema ideal para o seu segmento. Desenvolvemos software sob medida para restaurantes, clínicas, academias, escritórios, indústrias e mais de 30 tipos de negócio.",
   slug: "segmentos",

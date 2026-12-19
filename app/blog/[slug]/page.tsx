@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { metaDaPagina } from "@/lib/seo/metas";
 import { articleSchema, breadcrumbSchema, faqSchema, membroEquipe } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/constants";
 import { getPost, getPosts, tempoLeitura } from "@/lib/blog";
@@ -22,8 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const post = getPost(slug);
   if (!post) return {};
   return buildMetadata({
-    title: post.titulo,
-    description: post.descricao,
+    ...metaDaPagina(`blog/${post.slug}`, post.titulo, post.descricao),
     slug: `blog/${post.slug}`,
     keywords: post.palavrasChave,
   });

@@ -53,4 +53,4 @@ export const EQUIPE = [
 export const CONTEUDO_ATUALIZADO_EM = "2026-11-13";
 
 export const OG_IMAGE = `${SITE_URL}/images/og-brandcode.jpg`;
-export const LOGO_URL = `${SITE_URL}/images/logo-brandcode.png`;
+export const LOGO_URL = `${SITE_URL}/logo.png`;

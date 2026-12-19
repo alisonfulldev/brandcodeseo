@@ -24,7 +24,9 @@ export function buildMetadata({
   keywords = [],
 }: PageMetaOptions): Metadata {
   const url = `${SITE_URL}${slug ? `/${slug}` : ""}`;
-  const fullTitle = `${title} | ${SITE_NAME}`;
+  // O Google corta perto de 60 caracteres: em títulos longos, usa a marca curta
+  const completo = `${title} | ${SITE_NAME}`;
+  const fullTitle = completo.length <= 60 ? completo : `${title} | BrandCode`;
 
   return {
     // absolute: o template do layout ("%s | SITE_NAME") duplicaria o nome do site

@@ -43,7 +43,7 @@ ${produtos.join("\n")}
 ## Páginas principais
 
 - [Início](${SITE_URL}): visão geral dos serviços.
-- [Software sob medida](${SITE_URL}/software-sob-medida): como funciona o desenvolvimento, etapas, prazos e preço inicial.
+- [Software sob medida](${SITE_URL}/software-sob-medida): como funciona o desenvolvimento, etapas e prazos.
 - [Tipos de software](${SITE_URL}/tipos-de-software): todos os tipos de sistema que desenvolvemos.
 - [Segmentos](${SITE_URL}/segmentos): sistemas por ramo de atividade.
 - [Portfólio](${SITE_URL}/portfolio): produtos próprios e projetos entregues.

@@ -8,18 +8,20 @@ interface ConteudoSectionsProps {
   whatsappMsg: string;
 }
 
-const dataAtualizacao = new Date(`${CONTEUDO_ATUALIZADO_EM}T12:00:00Z`).toLocaleDateString("pt-BR", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+const formatarData = (data: string) =>
+  new Date(`${data}T12:00:00Z`).toLocaleDateString("pt-BR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 // Resposta direta no topo da página: é o trecho que assistentes de IA mais citam.
 export function ConteudoIntro({
   conteudo,
   nome,
   descricao,
-}: Omit<ConteudoSectionsProps, "whatsappMsg"> & { descricao: string }) {
+  atualizadoEm = CONTEUDO_ATUALIZADO_EM,
+}: Omit<ConteudoSectionsProps, "whatsappMsg"> & { descricao: string; atualizadoEm?: string }) {
   const prazo = conteudo.prazo.replace(/\.$/, "");
   return (
     <section className="py-16 bg-white">
@@ -32,7 +34,7 @@ export function ConteudoIntro({
             mensalidade de licença.
           </p>
           <p className="mt-3 text-xs text-gray-500">
-            Atualizado em <time dateTime={CONTEUDO_ATUALIZADO_EM}>{dataAtualizacao}</time>
+            Atualizado em <time dateTime={atualizadoEm}>{formatarData(atualizadoEm)}</time>
           </p>
         </aside>
         <h2 className="text-2xl font-extrabold text-[#0A1628] mb-6">

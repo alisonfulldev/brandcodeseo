@@ -1,0 +1,178 @@
+{
+  "erp": {
+    "atualizadoEm": "2026-12-19",
+    "secoes": [
+      {
+        "titulo": "ERP sob medida ou ERP pronto: qual escolher?",
+        "paragrafos": ["Os dois resolvem o básico. A diferença aparece quando a empresa cresce ou tem um processo que foge do padrão."],
+        "tabela": {
+          "cabecalho": ["Critério", "ERP pronto", "ERP sob medida"],
+          "linhas": [
+            ["Início de uso", "Mais rápido, com configuração", "Por módulo, conforme cada parte fica pronta"],
+            ["Processo da empresa", "A empresa se adapta ao sistema", "O sistema segue o processo da empresa"],
+            ["Custo ao longo do tempo", "Mensalidade, em geral por usuário ou por módulo", "Investimento no projeto, sem licença por usuário"],
+            ["Integrações", "As que o fornecedor oferece", "As que a sua operação precisa"],
+            ["Código e dados", "Ficam com o fornecedor", "Ficam com a sua empresa"]
+          ]
+        },
+        "paragrafosFinais": ["Se a sua operação é simples e parecida com a de outras empresas do ramo, um ERP pronto provavelmente atende. O sob medida compensa quando a equipe mantém planilhas paralelas para cobrir o que o sistema não faz."]
+      },
+      {
+        "titulo": "Sinais de que chegou a hora de um ERP próprio",
+        "lista": [
+          "A mesma informação é digitada em dois ou três sistemas.",
+          "O estoque do sistema nunca bate com o estoque físico.",
+          "Ninguém sabe dizer a margem real por produto ou por cliente.",
+          "O fechamento do mês depende de uma pessoa que junta planilhas.",
+          "A mensalidade sobe a cada usuário novo e a equipe divide logins.",
+          "O fornecedor diz que a regra de que você precisa não existe no produto."
+        ]
+      },
+      {
+        "titulo": "Por onde começar a implantação",
+        "paragrafos": [
+          "Não é preciso trocar tudo de uma vez. O caminho mais seguro é começar pelo módulo em que a empresa perde mais tempo ou dinheiro, colocar em uso e só então seguir para o próximo.",
+          "Em comércio e distribuição, costuma ser estoque e vendas. Em [indústria](/sistema-para/industria), ordem de produção e custo. Em serviços, contratos e [financeiro](/desenvolvimento-de/sistema-financeiro). Se você vende pela internet, vale ver também a [integração do ERP com e-commerce e marketplaces](/desenvolvimento-de/integracao-erp-ecommerce).",
+          "Para empresas menores, escrevemos um guia sobre [quando vale a pena ter um ERP](/blog/erp-para-pequena-empresa)."
+        ]
+      }
+    ]
+  },
+  "crm": {
+    "atualizadoEm": "2026-12-19",
+    "secoes": [
+      {
+        "titulo": "CRM sob medida ou CRM pronto?",
+        "tabela": {
+          "cabecalho": ["Situação", "CRM pronto", "CRM sob medida"],
+          "linhas": [
+            ["Venda simples, poucas etapas", "Atende bem", "Pode ser mais do que você precisa"],
+            ["Venda com visita, amostra ou aprovação", "Exige adaptações", "Etapas e campos feitos para o seu processo"],
+            ["Equipe grande", "Custo cresce com o número de usuários", "Sem licença por usuário"],
+            ["WhatsApp e ERP juntos", "Depende de conectores de terceiros", "Integração direta com os seus sistemas"],
+            ["Relatórios", "Modelos do fornecedor", "Os indicadores que o gestor acompanha"]
+          ]
+        }
+      },
+      {
+        "titulo": "O que um bom CRM precisa registrar",
+        "lista": [
+          "**Origem do contato.** De qual anúncio, indicação ou busca veio cada cliente.",
+          "**Próximo passo com data.** Todo negócio aberto tem uma tarefa e um responsável.",
+          "**Histórico completo.** Conversas, propostas e visitas na ficha do cliente, e não no celular do vendedor.",
+          "**Motivo da perda.** Preço, prazo, concorrente ou falta de retorno.",
+          "**Tempo em cada etapa.** Mostra onde as vendas travam."
+        ],
+        "paragrafosFinais": ["Com esses dados, a reunião comercial deixa de ser sobre impressões e passa a ser sobre números."]
+      },
+      {
+        "titulo": "Como fazer a equipe usar o CRM",
+        "paragrafos": [
+          "O motivo mais comum para um CRM ser abandonado é dar trabalho demais ao vendedor. Por isso, pedimos só os campos necessários em cada etapa e automatizamos o que der: o contato do site entra sozinho, a conversa do WhatsApp fica gravada e o lembrete de retorno é criado pelo sistema.",
+          "Também vale começar com um grupo pequeno de vendedores, ajustar o funil com eles e depois abrir para o restante da equipe. Quem atende por mensagem pode combinar o CRM com um [chatbot para WhatsApp](/desenvolvimento-de/chatbot-whatsapp), e quem precisa ligar vendas a estoque e faturamento pode integrar com um [ERP](/desenvolvimento-de/erp)."
+        ]
+      }
+    ]
+  },
+  "chatbot-whatsapp": {
+    "atualizadoEm": "2026-12-19",
+    "secoes": [
+      {
+        "titulo": "Chatbot de menu, com IA ou os dois?",
+        "tabela": {
+          "cabecalho": ["Tipo", "Como funciona", "Quando usar"],
+          "linhas": [
+            ["Menu de opções", "O cliente escolhe entre opções numeradas ou botões", "Poucas dúvidas, sempre as mesmas"],
+            ["Com inteligência artificial", "O cliente escreve do jeito dele e o bot interpreta", "Muitas perguntas diferentes ou catálogo grande"],
+            ["Combinado", "Menu para o que é comum e IA para o resto", "Empresas com vários setores de atendimento"]
+          ]
+        },
+        "paragrafosFinais": ["Nos três casos, o cliente deve conseguir falar com uma pessoa quando quiser. Veja também como funciona um [chatbot com IA](/desenvolvimento-de/chatbot-com-ia) para site e outros canais."]
+      },
+      {
+        "titulo": "API do WhatsApp: oficial ou não oficial?",
+        "paragrafos": [
+          "A API oficial é fornecida pela Meta, com número registrado e regras claras sobre mensagens ativas. As ferramentas não oficiais simulam o WhatsApp Web, violam os termos de uso e podem levar ao bloqueio do número.",
+          "Para uma empresa que depende do WhatsApp para vender, perder o número significa perder o canal e as conversas em andamento. Por isso trabalhamos só com a API oficial. Explicamos os custos e os cuidados no artigo sobre [API oficial do WhatsApp e como evitar banimento](/blog/chatbot-whatsapp-api-oficial)."
+        ]
+      },
+      {
+        "titulo": "O que preparar antes de começar",
+        "lista": [
+          "As perguntas que a equipe mais responde, com as respostas certas.",
+          "Os assuntos que sempre devem ir para uma pessoa.",
+          "Os horários de atendimento e quem recebe cada tipo de conversa.",
+          "O número que será usado e o acesso à conta da empresa na Meta.",
+          "Os sistemas que o bot vai consultar, como agenda, estoque ou pedidos."
+        ],
+        "paragrafosFinais": ["Com essa lista em mãos, o projeto anda mais rápido e o bot já entra no ar respondendo o que importa."]
+      }
+    ]
+  },
+  "sistema-de-gestao-escolar": {
+    "atualizadoEm": "2026-12-19",
+    "secoes": [
+      {
+        "titulo": "Sistema de gestão escolar pronto ou sob medida?",
+        "tabela": {
+          "cabecalho": ["Critério", "Sistema pronto", "Sob medida"],
+          "linhas": [
+            ["Avaliação", "Modelos de nota já definidos", "Nota, conceito ou relatório descritivo, como a escola trabalha"],
+            ["Cobrança", "Mensalidade, muitas vezes por aluno", "Sem mensalidade de licença"],
+            ["Aplicativo da família", "Marca do fornecedor ou modelo padrão", "Marca e recursos da sua escola"],
+            ["Várias unidades", "Depende do plano", "Previsto no projeto"],
+            ["Início de uso", "Mais rápido", "Por etapas, antes do período de matrículas"]
+          ]
+        },
+        "paragrafosFinais": ["Escolas pequenas com processo padrão podem ser bem atendidas por um sistema pronto. O sob medida faz sentido quando a proposta pedagógica, a cobrança ou a comunicação com as famílias não cabem no modelo do fornecedor."]
+      },
+      {
+        "titulo": "O que cada área da escola ganha",
+        "lista": [
+          "**Secretaria:** matrícula, documentos, declarações e históricos em um só lugar.",
+          "**Coordenação:** frequência e desempenho por turma, sem esperar o fechamento do bimestre.",
+          "**Professores:** diário de classe no celular, sem passar notas a limpo.",
+          "**Financeiro:** mensalidades, descontos e inadimplência por turma.",
+          "**Famílias:** comunicados, boletim e boletos no mesmo aplicativo."
+        ]
+      },
+      {
+        "titulo": "Experiência com sistemas para escolas",
+        "paragrafos": [
+          "A BrandCode desenvolveu o EstudAPP, um sistema de gestão escolar que reúne matrículas, turmas, notas, frequência, comunicados e financeiro, com acesso para secretaria, professores, alunos e responsáveis. Você pode conhecê-lo no nosso [portfólio](/portfolio).",
+          "Para cursos e treinamentos a distância, veja também a [plataforma EAD](/desenvolvimento-de/plataforma-ead)."
+        ]
+      }
+    ]
+  },
+  "software-sob-medida": {
+    "atualizadoEm": "2026-12-19",
+    "secoes": [
+      {
+        "titulo": "O que é software sob medida?",
+        "paragrafos": [
+          "Software sob medida é um sistema criado para o processo de uma empresa específica, em vez de um produto único vendido para milhares de clientes. As telas, as regras e os relatórios são definidos com quem vai usar, e o código-fonte fica com a empresa que contratou.",
+          "Pode ser um [ERP](/desenvolvimento-de/erp), um [CRM](/desenvolvimento-de/crm), um [aplicativo](/desenvolvimento-de/app-mobile), um [chatbot](/desenvolvimento-de/chatbot-whatsapp) ou uma ferramenta interna que resolve um único problema."
+        ]
+      },
+      {
+        "titulo": "Software pronto ou sob medida?",
+        "tabela": {
+          "cabecalho": ["Critério", "Software pronto", "Software sob medida"],
+          "linhas": [
+            ["Começo", "Rápido, basta assinar", "Leva semanas ou meses, com entregas por etapa"],
+            ["Investimento", "Baixo no início, mensal para sempre", "Maior no início, sem licença"],
+            ["Adaptação", "A empresa segue o sistema", "O sistema segue a empresa"],
+            ["Mudanças", "Dependem do fornecedor", "Você decide o que evolui"],
+            ["Dono do código", "O fornecedor", "A sua empresa"]
+          ]
+        },
+        "paragrafosFinais": ["Detalhamos essa escolha no artigo [sistema pronto ou sob medida: quando cada um compensa](/blog/sistema-pronto-ou-sob-medida)."]
+      },
+      {
+        "titulo": "Quando não vale a pena",
+        "paragrafos": ["Nem toda empresa precisa de um sistema próprio. Se um produto pronto atende quase tudo, se o processo ainda muda toda semana ou se o volume é pequeno, o melhor é usar uma ferramenta de mercado e voltar ao assunto mais tarde. Dizemos isso já na primeira conversa."]
+      }
+    ]
+  }
+}

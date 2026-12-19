@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { metaDaPagina } from "@/lib/seo/metas";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/constants";
 import { getConteudoNicho, nichoIndexavel, hrefSistemaPara, NICHOS_FUNDIDOS } from "@/lib/conteudo";
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { segmento } = await params;
   const nicho = nichos.find((n) => n.slug === segmento);
   if (!nicho) return {};
+  const slug = `sistema-para/${nicho.slug}`;
 
   return buildMetadata({
-    title: `Sistema para ${nicho.nome} Sob Medida | Funcionalidades e Preços`,
-    description: `${nicho.descricao} Veja funcionalidades, exemplo prático, integrações e faixas de preço. Orçamento gratuito.`,
-    slug: `sistema-para/${nicho.slug}`,
+    ...metaDaPagina(slug, `Sistema para ${nicho.nome} Sob Medida`, nicho.descricao),
+    slug,
     noindex: !nichoIndexavel(nicho.slug),
     keywords: [
       ...nicho.palavrasChave,

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL, CONTEUDO_ATUALIZADO_EM } from "@/lib/constants";
 import { tipoIndexavel, nichoIndexavel } from "@/lib/conteudo";
 import { getPosts } from "@/lib/blog";
+import extras from "@/data/conteudo/extras.json";
 import nichos from "@/data/nichos.json";
 import tiposSoftware from "@/data/tipos-software.json";
 
@@ -9,12 +10,16 @@ import tiposSoftware from "@/data/tipos-software.json";
 // marcava todas as URLs como modificadas a cada deploy e o Google passa a ignorar o lastmod.
 const now = new Date(CONTEUDO_ATUALIZADO_EM);
 
+// Páginas com seções extras têm a própria data de revisão
+const revisoes: Record<string, { atualizadoEm: string }> = extras;
+const dataDe = (slug: string) => (revisoes[slug] ? new Date(revisoes[slug].atualizadoEm) : now);
+
 // Só entram no sitemap páginas com conteúdo próprio. Templates sem conteúdo
 // (chatbot-para, ia-para, hubs de segmento) ficam com noindex até serem enriquecidos.
 
 const staticRoutes: MetadataRoute.Sitemap = [
   { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-  { url: `${SITE_URL}/software-sob-medida`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+  { url: `${SITE_URL}/software-sob-medida`, lastModified: dataDe("software-sob-medida"), changeFrequency: "weekly", priority: 0.95 },
   { url: `${SITE_URL}/portfolio`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   { url: `${SITE_URL}/sobre`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   { url: `${SITE_URL}/contato`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
@@ -29,7 +34,7 @@ const desenvolvimentoTipoRoutes: MetadataRoute.Sitemap = tiposSoftware
   .filter((tipo) => tipoIndexavel(tipo.slug))
   .map((tipo) => ({
     url: `${SITE_URL}/desenvolvimento-de/${tipo.slug}`,
-    lastModified: now,
+    lastModified: dataDe(tipo.slug),
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));

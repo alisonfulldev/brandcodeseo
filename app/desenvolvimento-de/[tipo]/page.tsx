@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { metaDaPagina } from "@/lib/seo/metas";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/constants";
 import { getConteudoTipo, tipoIndexavel, nichoIndexavel, hrefSistemaPara } from "@/lib/conteudo";
@@ -11,6 +12,7 @@ import Hero from "@/components/sections/Hero";
 import FAQ from "@/components/sections/FAQ";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import RelatedLinksSection from "@/components/seo/RelatedLinksSection";
+import SecoesExtras, { dataDeRevisao } from "@/components/seo/SecoesExtras";
 import { ConteudoIntro, ConteudoDetalhes } from "@/components/seo/ConteudoSections";
 
 type Params = { tipo: string };
@@ -23,11 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { tipo } = await params;
   const software = tiposSoftware.find((t) => t.slug === tipo);
   if (!software) return {};
+  const slug = `desenvolvimento-de/${software.slug}`;
 
   return buildMetadata({
-    title: `Desenvolvimento de ${software.nome} Sob Medida | Preços e Prazos`,
-    description: `${software.descricao} Veja funcionalidades, exemplo prático, faixas de preço e prazo. Orçamento gratuito.`,
-    slug: `desenvolvimento-de/${software.slug}`,
+    ...metaDaPagina(slug, `Desenvolvimento de ${software.nome} Sob Medida`, software.descricao),
+    slug,
     noindex: !tipoIndexavel(software.slug),
     keywords: [
       ...software.palavrasChave,
@@ -89,7 +91,7 @@ export default async function DesenvolvimentoDeTipoPage({ params }: { params: Pr
         ctaHref="/software-sob-medida"
       />
 
-      {conteudo && <ConteudoIntro conteudo={conteudo} nome={software.nome} descricao={software.descricao} />}
+      {conteudo && <ConteudoIntro conteudo={conteudo} nome={software.nome} descricao={software.descricao} atualizadoEm={dataDeRevisao(software.slug)} />}
 
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -132,6 +134,8 @@ export default async function DesenvolvimentoDeTipoPage({ params }: { params: Pr
       </section>
 
       {conteudo && <ConteudoDetalhes conteudo={conteudo} nome={software.nome} whatsappMsg={whatsappMsg} />}
+
+      <SecoesExtras slug={software.slug} />
 
       <FAQ items={faqs} title={`Dúvidas sobre desenvolvimento de ${software.nome}`} />
       <RelatedLinksSection groups={relatedGroups} />
