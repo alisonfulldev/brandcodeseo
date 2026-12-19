@@ -36,7 +36,9 @@ const servicos = [
 
 const navLinks = [
   { href: "/tipos-de-software", label: "Soluções" },
+  { href: "/portfolio", label: "Portfólio" },
   { href: "/sobre", label: "Sobre" },
+  { href: "/blog", label: "Blog" },
   { href: "/contato", label: "Contato" },
 ] as const;
 

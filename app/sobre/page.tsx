@@ -16,7 +16,7 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import BotaoQualificacao from "@/components/ui/BotaoQualificacao";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Sobre a BrandCode Solutions | Software House",
+  title: "Sobre a BrandCode",
   description: `Software house fundada em ${ANO_FUNDACAO} em ${CIDADE} (${ESTADO}). Criadora do MeetChat, B2lead e EstudAPP. Sistemas, apps e IA sob medida para todo o Brasil.`,
   slug: "sobre",
 });

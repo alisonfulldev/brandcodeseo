@@ -128,7 +128,7 @@ export default function RootLayout({
                 }, true);
               `}
             </Script>
-            {/* Google Ads: conversão de clique no WhatsApp, só na home, nas 3 páginas /site-para-* e em /software-sob-medida, /sobre, /contato e /portfolio */}
+            {/* Google Ads: conversão de clique no WhatsApp, só na home, nas 3 páginas /site-para-* e em /software-sob-medida, /sobre, /contato, /portfolio e nas 4 páginas da campanha de sistemas (indústria, transportadora, gestão de obras e ERP) */}
             <Script id="gads-whatsapp-conversion" strategy="afterInteractive">
               {`
                 window.bcTrackWhatsApp = function () {
@@ -141,7 +141,11 @@ export default function RootLayout({
                     '/software-sob-medida': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
                     '/sobre': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
                     '/contato': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
-                    '/portfolio': 'AW-18534935387/WjwSCOSahcsdENvWkoZF'
+                    '/portfolio': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/sistema-para/industria': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/sistema-para/transportadora': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/desenvolvimento-de/sistema-de-gestao-de-obras': 'AW-18534935387/WjwSCOSahcsdENvWkoZF',
+                    '/desenvolvimento-de/erp': 'AW-18534935387/WjwSCOSahcsdENvWkoZF'
                   };
                   var sendTo = labels[path];
                   if (!sendTo || typeof gtag !== 'function') return;
