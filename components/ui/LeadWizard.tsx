@@ -202,6 +202,8 @@ export function LeadWizardModal() {
       `Prazo: ${respostas.prazo}`,
       `Momento: ${respostas.momento}`,
       `O que precisa resolver: ${respostas.frase}`,
+      // Primeira parte do título: mostra qual página (e qual anúncio) trouxe o contato
+      `Vim da página: ${document.title.split(" | ")[0]}`,
     ].join("\n");
     trackLead("wizard");
     // Conversão do Google Ads (só dispara nas rotas listadas em app/layout.tsx)
