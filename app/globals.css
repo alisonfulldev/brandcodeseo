@@ -136,3 +136,37 @@ body {
   border-radius: 12px;
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.12);
 }
+
+/* Chat de qualificação (LeadWizardModal) */
+.lead-dialog {
+  height: var(--chat-h, 100dvh);
+}
+
+.lead-dialog::backdrop {
+  background: rgba(6, 13, 26, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.lead-fundo {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  background-image: radial-gradient(rgba(96, 165, 250, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes leadMsg {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes leadPonto {
+  0%, 60%, 100% { opacity: 0.35; transform: none; }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.lead-msg { animation: leadMsg 0.22s ease-out; }
+.lead-ponto { animation: leadPonto 1.1s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-msg, .lead-ponto { animation: none; }
+}

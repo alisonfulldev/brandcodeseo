@@ -1,26 +1,21 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { trackLead } from "@/lib/analytics";
 
-const SEGMENTOS = [
-  "Clínica / Saúde",
-  "Restaurante / Food",
-  "Academia / Fitness",
-  "Escola / Educação",
-  "Imobiliária",
-  "E-commerce",
-  "Indústria / Manufatura",
-  "Construtora",
-  "Advocacia / Jurídico",
-  "Contabilidade",
-  "Transportadora / Logística",
-  "Financeiro / Fintech",
-  "SaaS / Produto Digital",
-  "Pet Shop",
-  "Outro segmento",
-];
+// Quem conversa no chat. Sem o arquivo da foto, aparecem as iniciais.
+const ATENDENTE = {
+  nome: "Alison Lima",
+  cargo: "Fundador da BrandCode",
+  iniciais: "AL",
+  foto: "/images/atendente.jpg",
+};
+
+// Referência de preço informada na conversa (único lugar do site com valores).
+const PRECO_PROJETO = "R$\u00a03\u00a0mil";
+const PRECO_PROTOTIPO = "R$\u00a0700";
 
 const SOLUCOES = [
   "Sistema de Gestão (ERP / CRM)",
@@ -29,22 +24,31 @@ const SOLUCOES = [
   "Plataforma SaaS ou Marketplace",
   "Inteligência Artificial",
   "Integração entre sistemas",
-  "Ainda não sei — quero consultoria",
+  "Ainda não sei, quero ajuda",
 ];
 
-const PRAZOS = [
-  { label: "Urgente", sub: "Preciso em até 2 meses" },
-  { label: "Normal", sub: "3 a 6 meses" },
-  { label: "Planejando", sub: "Ainda estou avaliando" },
+const PRAZOS = ["O quanto antes, em até 2 meses", "De 3 a 6 meses", "Sem pressa, estou planejando"];
+
+const SO_PESQUISANDO = "Por enquanto só pesquisando";
+const MOMENTOS = [
+  "Faz sentido, quero seguir",
+  "Quero começar pelo protótipo",
+  "Quero entender melhor",
+  SO_PESQUISANDO,
 ];
 
-const INVESTIMENTOS = [
-  "Até R$ 3 mil",
-  "R$ 3 a 10 mil",
-  "R$ 10 a 30 mil",
-  "Acima de R$ 30 mil",
-  "Ainda não sei",
+const SAUDACAO = [
+  "Oi! Aqui é Alison, da BrandCode Solutions 👋",
+  "Me conta: o que você precisa construir?",
 ];
+
+type Etapa = "solucao" | "prazo" | "momento" | "frase" | "nome" | "enviar" | "pesquisando";
+interface Mensagem {
+  de: "nos" | "cliente";
+  texto: string;
+  hora: string;
+}
+const RESPOSTAS_VAZIAS = { solucao: "", prazo: "", momento: "", frase: "", nome: "" };
 
 const WA_ICON = (
   <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -52,516 +56,325 @@ const WA_ICON = (
   </svg>
 );
 
-// Fluxo de qualificação único do site: um só modal (LeadWizardModal, montado no
-// layout) que qualquer botão abre com abrirQualificacao(). Nenhum botão leva
-// direto ao WhatsApp; o WhatsApp só abre no fim do fluxo.
+// Fluxo de qualificação único do site: um chat guiado (LeadWizardModal, montado
+// no layout) que qualquer botão abre com abrirQualificacao(). Nenhum botão leva
+// direto ao WhatsApp; o WhatsApp só abre no fim da conversa.
 const EVENTO_ABRIR = "bc:abrir-qualificacao";
 
 export function abrirQualificacao() {
   window.dispatchEvent(new Event(EVENTO_ABRIR));
 }
 
+const FOCO = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
+
+function horaAgora() {
+  return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+
 export function LeadWizardModal() {
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [segmento, setSegmento] = useState("");
-  const [segmentoCustom, setSegmentoCustom] = useState("");
-  const [solucao, setSolucao] = useState("");
-  const [solucaoCustom, setSolucaoCustom] = useState("");
-  const [prazo, setPrazo] = useState("");
-  const [nome, setNome] = useState("");
-  const [investimento, setInvestimento] = useState("");
-  const [frase, setFrase] = useState("");
-  const [erroInvestimento, setErroInvestimento] = useState(false);
+  const [mensagens, setMensagens] = useState<Mensagem[]>([]);
+  const [etapa, setEtapa] = useState<Etapa | null>(null); // null: digitando
+  const [respostas, setRespostas] = useState(RESPOSTAS_VAZIAS);
+  const [texto, setTexto] = useState("");
+  const [temFoto, setTemFoto] = useState(true);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const fimRef = useRef<HTMLDivElement>(null);
+  const respostaRef = useRef<HTMLDivElement>(null);
+  const campoRef = useRef<HTMLInputElement>(null);
+  const iniciado = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  // Mostra "digitando" e solta as mensagens uma a uma; no fim libera a resposta.
+  function falar(textos: string[], proxima: Etapa) {
+    clearTimeout(timer.current);
+    setEtapa(null);
+    const proximaMensagem = (i: number) => {
+      timer.current = setTimeout(() => {
+        setMensagens((m) => [...m, { de: "nos", texto: textos[i], hora: horaAgora() }]);
+        if (i + 1 < textos.length) proximaMensagem(i + 1);
+        else setEtapa(proxima);
+      }, Math.min(1500, 500 + textos[i].length * 9));
+    };
+    proximaMensagem(0);
+  }
+
+  function recomecar() {
+    setMensagens([]);
+    setRespostas(RESPOSTAS_VAZIAS);
+    setTexto("");
+    falar(SAUDACAO, "solucao");
+  }
+
+  // Fechar sem enviar guarda a conversa: ao reabrir, continua de onde parou.
   useEffect(() => {
-    const abrir = () => setOpen(true);
+    const abrir = () => {
+      setOpen(true);
+      if (!iniciado.current) {
+        iniciado.current = true;
+        recomecar();
+      }
+    };
     window.addEventListener(EVENTO_ABRIR, abrir);
     return () => window.removeEventListener(EVENTO_ABRIR, abrir);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const close = useCallback(() => {
-    setOpen(false);
-    setTimeout(() => {
-      setStep(1);
-      setSegmento("");
-      setSegmentoCustom("");
-      setSolucao("");
-      setSolucaoCustom("");
-      setPrazo("");
-      setNome("");
-      setInvestimento("");
-      setFrase("");
-      setErroInvestimento(false);
-    }, 300);
-  }, []);
-
+  // <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao botão de origem.
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") close();
-    }
-    if (open) document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, close]);
-
-  useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
+    const d = dialogRef.current;
+    if (!d || !open) return;
+    if (!d.open) d.showModal();
+    document.body.style.overflow = "hidden";
+    // No celular, acompanha a altura que sobra quando o teclado abre.
+    const vv = window.visualViewport;
+    const ajustar = () => vv && d.style.setProperty("--chat-h", `${vv.height}px`);
+    ajustar();
+    vv?.addEventListener("resize", ajustar);
+    return () => {
+      vv?.removeEventListener("resize", ajustar);
+      document.body.style.overflow = "";
+      if (d.open) d.close();
+    };
   }, [open]);
 
-  function pickSegmento(s: string) {
-    setSegmento(s);
-    if (s !== "Outro segmento") setTimeout(() => setStep(2), 180);
-  }
+  useEffect(() => {
+    if (!open) return;
+    fimRef.current?.scrollIntoView({ block: "end" });
+    if (!etapa) return;
+    const digita = etapa === "frase" || etapa === "nome";
+    // No toque, não abre o teclado sozinho.
+    if (digita && window.matchMedia("(pointer: fine)").matches) campoRef.current?.focus();
+    else respostaRef.current?.focus({ preventScroll: true });
+  }, [open, mensagens, etapa]);
 
-  function pickSolucao(s: string) {
-    setSolucao(s);
-    if (s !== "Ainda não sei — quero consultoria") setTimeout(() => setStep(3), 180);
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!investimento) {
-      setErroInvestimento(true);
-      return;
+  function responder(valor: string) {
+    if (!etapa) return;
+    setMensagens((m) => [...m, { de: "cliente", texto: valor, hora: horaAgora() }]);
+    setTexto("");
+    if (etapa === "solucao") {
+      setRespostas((r) => ({ ...r, solucao: valor }));
+      falar(["Boa! E pra quando você precisa?"], "prazo");
+    } else if (etapa === "prazo") {
+      setRespostas((r) => ({ ...r, prazo: valor }));
+      falar(
+        [
+          `Anotado. Pra você já ter uma ideia: nossos projetos ficam a partir de ${PRECO_PROJETO}, e o valor varia conforme o tamanho do sistema.`,
+          `Também dá pra começar pelo protótipo, por apenas ${PRECO_PROTOTIPO}. Você recebe as telas reais do seu sistema pra clicar, navegar e ver como vai ficar, antes de investir em fazer tudo funcionar.`,
+          "O que faz mais sentido pra você agora?",
+        ],
+        "momento"
+      );
+    } else if (etapa === "momento") {
+      setRespostas((r) => ({ ...r, momento: valor }));
+      if (valor === SO_PESQUISANDO) {
+        falar(
+          ["Sem problema! Dá uma olhada no que já fizemos e, quando quiser tirar a ideia do papel, é só me chamar aqui."],
+          "pesquisando"
+        );
+      } else {
+        falar(["Legal! Em uma frase, o que o sistema precisa resolver?"], "frase");
+      }
+    } else if (etapa === "pesquisando") {
+      setRespostas((r) => ({ ...r, momento: "Quero entender melhor" }));
+      falar(["Que bom! Em uma frase, o que o sistema precisa resolver?"], "frase");
+    } else if (etapa === "frase") {
+      setRespostas((r) => ({ ...r, frase: valor }));
+      falar(["Entendi. E como você se chama?"], "nome");
+    } else if (etapa === "nome") {
+      setRespostas((r) => ({ ...r, nome: valor }));
+      falar(
+        [`Prazer, ${valor}! Já deixei sua mensagem pronta. É só enviar que a gente continua pelo WhatsApp.`],
+        "enviar"
+      );
     }
-    const segmentoFinal = segmento === "Outro segmento" && segmentoCustom.trim()
-      ? segmentoCustom.trim()
-      : segmento;
-    const solucaoFinal = solucao === "Ainda não sei — quero consultoria" && solucaoCustom.trim()
-      ? solucaoCustom.trim()
-      : solucao;
-    const partes = [
-      `Olá! Sou ${nome.trim()}.`,
-      `Segmento: ${segmentoFinal || "não informado"}`,
-      `Preciso de: ${solucaoFinal || "não informado"}`,
-      `Prazo: ${prazo || "não informado"}`,
-      `Investimento: ${investimento}`,
-      `O que precisa resolver: ${frase.trim() || "não informado"}`,
-    ];
-    const url = `${WHATSAPP_URL}?text=${encodeURIComponent(partes.join("\n"))}`;
-    trackLead("wizard");
-    // Conversão do Google Ads (só dispara na home e nas páginas /site-para-*)
-    (window as unknown as { bcTrackWhatsApp?: () => void }).bcTrackWhatsApp?.();
-    window.open(url, "_blank", "noopener,noreferrer");
-    close();
   }
 
-  const pillBase: React.CSSProperties = {
-    background: "rgba(255,255,255,0.05)",
-    border: "1px solid rgba(255,255,255,0.1)",
-    borderRadius: "10px",
-    padding: "10px 14px",
-    color: "#CBD5E1",
-    fontSize: "0.8rem",
-    cursor: "pointer",
-    transition: "all 0.15s",
-    textAlign: "left" as const,
-    width: "100%",
-  };
+  function enviarTexto(e: React.FormEvent) {
+    e.preventDefault();
+    if (texto.trim()) responder(texto.trim());
+  }
 
-  const pillSelected: React.CSSProperties = {
-    ...pillBase,
-    background: "rgba(59,130,246,0.15)",
-    border: "1px solid rgba(59,130,246,0.5)",
-    color: "#93C5FD",
-  };
+  function enviarWhatsApp() {
+    const mensagem = [
+      `Olá! Sou ${respostas.nome}.`,
+      `Preciso de: ${respostas.solucao}`,
+      `Prazo: ${respostas.prazo}`,
+      `Momento: ${respostas.momento}`,
+      `O que precisa resolver: ${respostas.frase}`,
+    ].join("\n");
+    trackLead("wizard");
+    // Conversão do Google Ads (só dispara nas rotas listadas em app/layout.tsx)
+    (window as unknown as { bcTrackWhatsApp?: () => void }).bcTrackWhatsApp?.();
+    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener,noreferrer");
+    setOpen(false);
+    iniciado.current = false;
+  }
 
-  const STEPS = ["Segmento", "Solução", "Contato"];
+  const avatar = (tamanho: string) =>
+    temFoto ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={ATENDENTE.foto}
+        alt=""
+        onError={() => setTemFoto(false)}
+        className={`${tamanho} flex-shrink-0 rounded-full object-cover`}
+      />
+    ) : (
+      <span
+        aria-hidden="true"
+        className={`${tamanho} flex flex-shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white`}
+      >
+        {ATENDENTE.iniciais}
+      </span>
+    );
+
+  const opcoes =
+    etapa === "solucao" ? SOLUCOES
+    : etapa === "prazo" ? PRAZOS
+    : etapa === "momento" ? MOMENTOS
+    : etapa === "pesquisando" ? ["Mudei de ideia, quero conversar"]
+    : [];
+  const digitaTexto = etapa === "frase" || etapa === "nome";
+  const botaoTopo = `flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white ${FOCO}`;
 
   return (
-    <>
-      {/* Modal */}
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(6,13,26,0.85)", backdropFilter: "blur(6px)" }}
-          onClick={(e) => e.target === e.currentTarget && close()}
-        >
-          <div
-            className="relative w-full max-w-lg"
-            style={{
-              background: "#0D1526",
-              border: "1px solid rgba(59,130,246,0.2)",
-              borderRadius: "20px",
-              padding: "32px",
-              boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
-            }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Diagnóstico gratuito"
-          >
-            {/* Close */}
-            <button
-              onClick={close}
-              aria-label="Fechar"
-              style={{
-                position: "absolute",
-                top: "16px",
-                right: "16px",
-                background: "transparent",
-                border: "none",
-                color: "#64748B",
-                cursor: "pointer",
-                lineHeight: 1,
-                fontSize: "1.25rem",
-              }}
-            >
-              ✕
-            </button>
+    <dialog
+      ref={dialogRef}
+      aria-label={`Conversa com ${ATENDENTE.nome}`}
+      onClose={() => setOpen(false)}
+      onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+      className="lead-dialog m-0 max-h-none w-screen max-w-none items-center justify-center bg-transparent p-0 open:flex sm:p-4"
+    >
+      <div className="flex h-full w-full flex-col overflow-hidden bg-[#0A0F1E] shadow-2xl sm:h-[min(720px,100%)] sm:max-w-[440px] sm:rounded-3xl sm:border sm:border-white/10">
+        {/* Topo */}
+        <div className="flex flex-shrink-0 items-center gap-3 border-b border-white/10 bg-[#0D1A33] py-2.5 pl-4 pr-2">
+          {avatar("h-11 w-11")}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-base font-semibold leading-tight text-white">{ATENDENTE.nome}</p>
+            <p className="truncate text-xs text-slate-300">{etapa ? ATENDENTE.cargo : "digitando…"}</p>
+          </div>
+          <button type="button" onClick={recomecar} aria-label="Recomeçar a conversa" title="Recomeçar" className={botaoTopo}>
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v5h5M4.6 9A8 8 0 1112 20a8 8 0 01-7.4-5" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" className={botaoTopo}>
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
 
-            {/* Progress */}
-            <div className="flex items-center gap-2 mb-6">
-              {STEPS.map((label, i) => {
-                const n = i + 1;
-                const done = step > n;
-                const active = step === n;
-                return (
-                  <div key={label} className="flex items-center gap-2 flex-1">
-                    <div className="flex items-center gap-1.5 flex-shrink-0">
-                      <div
-                        style={{
-                          width: 22,
-                          height: 22,
-                          borderRadius: "50%",
-                          background: done ? "#3B82F6" : active ? "rgba(59,130,246,0.2)" : "rgba(255,255,255,0.06)",
-                          border: active ? "1px solid #3B82F6" : done ? "none" : "1px solid rgba(255,255,255,0.1)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontSize: "0.65rem",
-                          fontWeight: 700,
-                          color: done ? "#fff" : active ? "#60A5FA" : "#475569",
-                        }}
-                      >
-                        {done ? "✓" : n}
-                      </div>
-                      <span style={{ fontSize: "0.7rem", color: active ? "#CBD5E1" : "#475569", fontWeight: active ? 600 : 400 }}>
-                        {label}
-                      </span>
-                    </div>
-                    {i < STEPS.length - 1 && (
-                      <div style={{ flex: 1, height: 1, background: done ? "#3B82F6" : "rgba(255,255,255,0.08)", marginLeft: 4 }} />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Step 1 */}
-            {step === 1 && (
-              <div>
-                <h2 style={{ color: "#F8FAFC", fontSize: "1.1rem", fontWeight: 700, marginBottom: 6 }}>
-                  Qual é o seu segmento?
-                </h2>
-                <p style={{ color: "#64748B", fontSize: "0.8rem", marginBottom: 16 }}>
-                  Clique para selecionar — leva 30 segundos.
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {SEGMENTOS.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => pickSegmento(s)}
-                      style={segmento === s ? pillSelected : pillBase}
-                      onMouseEnter={(e) => {
-                        if (segmento !== s) e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)";
-                      }}
-                      onMouseLeave={(e) => {
-                        if (segmento !== s) e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                      }}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-                {segmento === "Outro segmento" && (
-                  <div className="mt-3 flex flex-col sm:flex-row gap-2">
-                    <input
-                      autoFocus
-                      type="text"
-                      value={segmentoCustom}
-                      onChange={(e) => setSegmentoCustom(e.target.value)}
-                      placeholder="Qual é o seu segmento?"
-                      style={{
-                        flex: 1,
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(59,130,246,0.4)",
-                        borderRadius: "8px",
-                        padding: "10px 12px",
-                        color: "#F8FAFC",
-                        fontSize: "0.875rem",
-                        outline: "none",
-                      }}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(59,130,246,0.7)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)")}
-                      onKeyDown={(e) => { if (e.key === "Enter" && segmentoCustom.trim()) setStep(2); }}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => { if (segmentoCustom.trim()) setStep(2); }}
-                      disabled={!segmentoCustom.trim()}
-                      style={{
-                        background: segmentoCustom.trim() ? "#3B82F6" : "rgba(59,130,246,0.2)",
-                        color: segmentoCustom.trim() ? "#fff" : "#475569",
-                        border: "none",
-                        borderRadius: "8px",
-                        padding: "10px 16px",
-                        fontSize: "0.8rem",
-                        fontWeight: 600,
-                        cursor: segmentoCustom.trim() ? "pointer" : "default",
-                        transition: "all 0.15s",
-                      }}
-                    >
-                      Continuar →
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Step 2 */}
-            {step === 2 && (
-              <div>
-                <h2 style={{ color: "#F8FAFC", fontSize: "1.1rem", fontWeight: 700, marginBottom: 6 }}>
-                  O que você precisa construir?
-                </h2>
-                <p style={{ color: "#64748B", fontSize: "0.8rem", marginBottom: 16 }}>
-                  Pode ser mais de uma coisa — escolha a principal.
-                </p>
-                <div className="flex flex-col gap-2">
-                  {SOLUCOES.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => pickSolucao(s)}
-                      style={solucao === s ? pillSelected : pillBase}
-                      onMouseEnter={(e) => {
-                        if (solucao !== s) e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)";
-                      }}
-                      onMouseLeave={(e) => {
-                        if (solucao !== s) e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                      }}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-                {solucao === "Ainda não sei — quero consultoria" && (
-                  <div className="mt-3 flex flex-col sm:flex-row gap-2">
-                    <input
-                      autoFocus
-                      type="text"
-                      value={solucaoCustom}
-                      onChange={(e) => setSolucaoCustom(e.target.value)}
-                      placeholder="Descreva brevemente o seu problema..."
-                      style={{
-                        flex: 1,
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(59,130,246,0.4)",
-                        borderRadius: "8px",
-                        padding: "10px 12px",
-                        color: "#F8FAFC",
-                        fontSize: "0.875rem",
-                        outline: "none",
-                      }}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(59,130,246,0.7)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)")}
-                      onKeyDown={(e) => { if (e.key === "Enter") setStep(3); }}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setStep(3)}
-                      style={{
-                        background: "#3B82F6",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: "8px",
-                        padding: "10px 16px",
-                        fontSize: "0.8rem",
-                        fontWeight: 600,
-                        cursor: "pointer",
-                        transition: "all 0.15s",
-                      }}
-                    >
-                      Continuar →
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  style={{ background: "none", border: "none", color: "#475569", fontSize: "0.75rem", cursor: "pointer", marginTop: 12 }}
-                >
-                  ← Voltar
-                </button>
-              </div>
-            )}
-
-            {/* Step 3 */}
-            {step === 3 && (
-              <form onSubmit={handleSubmit}>
-                <h2 style={{ color: "#F8FAFC", fontSize: "1.1rem", fontWeight: 700, marginBottom: 6 }}>
-                  Quase lá — como te chamamos?
-                </h2>
-                <p style={{ color: "#64748B", fontSize: "0.8rem", marginBottom: 20 }}>
-                  Vamos abrir o WhatsApp com tudo preenchido para você.
-                </p>
-
-                <div className="flex flex-col gap-4 mb-4">
-                  <div>
-                    <label style={{ color: "#94A3B8", fontSize: "0.75rem", fontWeight: 500, display: "block", marginBottom: 6 }}>
-                      Seu nome *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={nome}
-                      onChange={(e) => setNome(e.target.value)}
-                      placeholder="Ex: João Silva"
-                      autoComplete="given-name"
-                      style={{
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(255,255,255,0.12)",
-                        borderRadius: "8px",
-                        padding: "11px 14px",
-                        color: "#F8FAFC",
-                        fontSize: "0.875rem",
-                        outline: "none",
-                        width: "100%",
-                      }}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(59,130,246,0.6)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)")}
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ color: "#94A3B8", fontSize: "0.75rem", fontWeight: 500, display: "block", marginBottom: 6 }}>
-                      Qual é o prazo esperado?
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {PRAZOS.map((p) => (
-                        <button
-                          key={p.label}
-                          type="button"
-                          onClick={() => setPrazo(p.label)}
-                          style={{
-                            ...pillBase,
-                            ...(prazo === p.label ? { background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.5)", color: "#93C5FD" } : {}),
-                            textAlign: "center",
-                            padding: "10px 8px",
-                          }}
-                          onMouseEnter={(e) => {
-                            if (prazo !== p.label) e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)";
-                          }}
-                          onMouseLeave={(e) => {
-                            if (prazo !== p.label) e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                          }}
-                        >
-                          <span style={{ display: "block", fontWeight: 600, fontSize: "0.8rem" }}>{p.label}</span>
-                          <span style={{ display: "block", fontSize: "0.65rem", marginTop: 2, color: "#64748B" }}>{p.sub}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label style={{ color: "#94A3B8", fontSize: "0.75rem", fontWeight: 500, display: "block", marginBottom: 6 }}>
-                      Quanto você pretende investir no projeto? *
-                    </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Quanto você pretende investir no projeto?">
-                      {INVESTIMENTOS.map((inv) => (
-                        <button
-                          key={inv}
-                          type="button"
-                          role="radio"
-                          aria-checked={investimento === inv}
-                          onClick={() => { setInvestimento(inv); setErroInvestimento(false); }}
-                          style={{
-                            ...pillBase,
-                            ...(investimento === inv ? { background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.5)", color: "#93C5FD" } : {}),
-                            textAlign: "center",
-                            padding: "10px 8px",
-                            fontWeight: 600,
-                          }}
-                          onMouseEnter={(e) => {
-                            if (investimento !== inv) e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)";
-                          }}
-                          onMouseLeave={(e) => {
-                            if (investimento !== inv) e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                          }}
-                        >
-                          {inv}
-                        </button>
-                      ))}
-                    </div>
-                    {erroInvestimento && (
-                      <p role="alert" style={{ color: "#F87171", fontSize: "0.7rem", marginTop: 6 }}>
-                        Escolha uma opção de investimento para continuar.
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="lead-frase" style={{ color: "#94A3B8", fontSize: "0.75rem", fontWeight: 500, display: "block", marginBottom: 6 }}>
-                      Em uma frase, o que o sistema precisa resolver?
-                    </label>
-                    <input
-                      id="lead-frase"
-                      type="text"
-                      value={frase}
-                      onChange={(e) => setFrase(e.target.value)}
-                      placeholder="Ex: controlar pedidos e estoque que hoje fazemos em planilha"
-                      style={{
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(255,255,255,0.12)",
-                        borderRadius: "8px",
-                        padding: "11px 14px",
-                        color: "#F8FAFC",
-                        fontSize: "0.875rem",
-                        outline: "none",
-                        width: "100%",
-                      }}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(59,130,246,0.6)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)")}
-                    />
+        {/* Conversa */}
+        <div className="lead-fundo min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4">
+          <div role="log" aria-live="polite" className="flex flex-col gap-2">
+            <p className="mx-auto mb-1 rounded-lg bg-[#16213A] px-3 py-1 text-xs text-slate-300">Hoje</p>
+            {mensagens.map((m, i) =>
+              m.de === "nos" ? (
+                <div key={i} className="lead-msg flex items-end gap-2 pr-8">
+                  {avatar("h-8 w-8")}
+                  <div className="rounded-2xl rounded-bl-md bg-[#1A2744] px-3.5 py-2 text-[0.95rem] leading-snug text-slate-50">
+                    {m.texto}
+                    <span className="float-right ml-3 mt-1.5 text-[0.68rem] leading-none text-slate-400">{m.hora}</span>
                   </div>
                 </div>
-
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2.5 font-semibold text-sm transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
-                  style={{
-                    background: "#25D366",
-                    color: "#fff",
-                    borderRadius: "8px",
-                    padding: "14px 24px",
-                    border: "none",
-                    cursor: "pointer",
-                    marginTop: 4,
-                  }}
-                >
-                  {WA_ICON}
-                  Enviar e falar no WhatsApp
-                </button>
-                <p style={{ color: "#64748B", fontSize: "0.7rem", marginTop: 8, textAlign: "center", lineHeight: 1.5 }}>
-                  Próximo passo: conversa rápida de 15 min. Se fizer sentido, criamos o protótipo do seu sistema.
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  style={{ background: "none", border: "none", color: "#475569", fontSize: "0.75rem", cursor: "pointer", marginTop: 12, display: "block" }}
-                >
-                  ← Voltar
-                </button>
-              </form>
+              ) : (
+                <div key={i} className="lead-msg flex justify-end pl-12">
+                  <div className="min-w-0 break-words rounded-2xl rounded-br-md bg-blue-600 px-3.5 py-2 text-[0.95rem] leading-snug text-white">
+                    {m.texto}
+                    <span className="float-right ml-3 mt-1.5 flex items-center gap-1 text-[0.68rem] leading-none text-blue-100">
+                      {m.hora}
+                      <svg className="h-3 w-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 18 12" aria-hidden="true">
+                        <path d="M1 6.5L4.5 10 11 2M7.5 9l1 1L15 2" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              )
             )}
           </div>
+
+          {!etapa && (
+            <div className="mt-2 flex items-end gap-2" aria-hidden="true">
+              {avatar("h-8 w-8")}
+              <div className="flex gap-1 rounded-2xl rounded-bl-md bg-[#1A2744] px-4 py-3.5">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="lead-ponto h-2 w-2 rounded-full bg-slate-400" style={{ animationDelay: `${i * 0.16}s` }} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Respostas prontas */}
+          {opcoes.length > 0 && (
+            <div ref={respostaRef} tabIndex={-1} className="lead-msg mt-4 flex flex-col items-end gap-2 pl-10 outline-none">
+              {etapa === "pesquisando" && (
+                <Link
+                  href="/portfolio"
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-11 items-center rounded-2xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500 ${FOCO}`}
+                >
+                  Ver o portfólio
+                </Link>
+              )}
+              {opcoes.map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={() => responder(o)}
+                  className={`min-h-11 cursor-pointer rounded-2xl border border-blue-400/50 bg-[#0D1A33] px-4 py-2 text-right text-sm font-medium text-blue-200 transition-colors hover:border-blue-400 hover:bg-blue-600 hover:text-white ${FOCO}`}
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+          )}
+          <div ref={fimRef} className="h-2" />
         </div>
-      )}
-    </>
+
+        {/* Rodapé: campo de texto ou envio */}
+        <div className="flex-shrink-0 bg-[#0D1A33] px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+          {etapa === "enviar" ? (
+            <div ref={respostaRef} tabIndex={-1} className="outline-none">
+              <button
+                type="button"
+                onClick={enviarWhatsApp}
+                className={`flex min-h-13 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3.5 text-base font-bold text-[#06281A] transition hover:brightness-110 active:scale-[0.98] ${FOCO}`}
+              >
+                {WA_ICON}
+                Enviar no WhatsApp
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={enviarTexto} className="flex items-center gap-2">
+              <input
+                ref={campoRef}
+                type="text"
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                disabled={!digitaTexto}
+                maxLength={etapa === "nome" ? 60 : 240}
+                autoComplete={etapa === "nome" ? "name" : "off"}
+                aria-label={etapa === "nome" ? "Seu nome" : "Sua resposta"}
+                placeholder={etapa === "nome" ? "Digite seu nome" : etapa === "frase" ? "Ex: controlar pedidos e estoque" : etapa ? "Escolha uma opção acima" : ""}
+                className="h-12 min-w-0 flex-1 rounded-full border border-white/10 bg-[#1A2744] px-4 text-base text-white outline-none transition-colors placeholder:text-slate-400 focus:border-blue-400"
+              />
+              <button
+                type="submit"
+                disabled={!digitaTexto || !texto.trim()}
+                aria-label="Enviar resposta"
+                className={`flex h-12 w-12 flex-shrink-0 cursor-pointer items-center justify-center rounded-full bg-blue-600 text-white transition hover:bg-blue-500 disabled:cursor-default disabled:opacity-40 ${FOCO}`}
+              >
+                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.4 20.4L21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z" />
+                </svg>
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </dialog>
   );
 }
 
